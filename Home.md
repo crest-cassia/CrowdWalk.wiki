@@ -1,9 +1,11 @@
 Welcome to the CrowdWalk wiki!
 
 * [Input Files](Input-Files)
-** [Map File]()
-** 
- 
+ - [Map File]()
+ - [Generation File](Generation-File)
+ - [Pollution File]()
+ - [Scenario File]()  
+
 * [Output files](Output-Files)
-**
+
 
