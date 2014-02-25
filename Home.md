@@ -1,3 +1,6 @@
 Welcome to the CrowdWalk wiki!
 
-[output file](output-file)
+[Input Files](Input-Files)
+[Output files](Output-Files)
+
+
