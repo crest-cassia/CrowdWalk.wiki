@@ -44,4 +44,4 @@
 * all_agent_speed_zero_break  
  - true or false  
   
-`<properties>`  
+`</properties>`  
