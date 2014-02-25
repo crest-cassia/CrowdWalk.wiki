@@ -12,7 +12,7 @@
 とりあえず，上記のような対応付けで記述していく
 
 * map_file  
-- Map fileのファイルパス
+ - Map fileのファイルパス
 * pollution_file => 
 * generation_file => 
 * scenario_file => 
