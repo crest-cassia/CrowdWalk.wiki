@@ -6,6 +6,7 @@
 - Rule strings:  
  * $EACH:  
 > generates agents for each tagged links.  
+
  * $RANDOM:  
 > generates agents randomly for the tagged links.  
  * $EACHRANDOM:  
