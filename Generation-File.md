@@ -72,5 +72,6 @@
 
 * `LINER_GENERATE_AGENT_RATIO,5.0`  
 > For all of $TOTAL parameters is multiplied by 5.0.  
+  
 
 If you want to know more details, please check AgentGenerationFile.java file.  
