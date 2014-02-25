@@ -6,13 +6,13 @@
 - Rule strings:  
  * $EACH:  
   > generates agents for each tagged links.  
- * $RANDOM:
+ * $RANDOM:  
   > generates agents randomly for the tagged links.  
- * $EACHRANDOM:
+ * $EACHRANDOM:  
   > generates agents randomly for each tagged links. The max number of agents on a link is limitted with $EACH.  
-  * $STAFF:
+  * $STAFF:  
    > generates a navigation staff to navigate $EXIT_TAG through $ROUTE.  
-  * $RANDOMALL:
+  * $RANDOMALL:  
    > generates agents randomly for the tagged links and select route randomly too.  
   * $TIMEEVERY:
    > from $START_TIME to $END_TIME, generates agents every $EVERY seconds.  
