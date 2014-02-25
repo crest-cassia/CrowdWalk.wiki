@@ -4,14 +4,15 @@
   
 ### Generation File  
 - Rule strings:  
- * $EACH:  
+ * _$EACH_:  
   > generates agents for each tagged links.  
 
  * $RANDOM:  
   > generates agents randomly for the tagged links.  
 
  * $EACHRANDOM:  
-  > generates agents randomly for each tagged links. The max number of agents on a link is limitted with $EACH.  
+  > generates agents randomly for each tagged links.  
+  > The max number of agents on a link is limitted with $EACH.  
 
   * $STAFF:  
    > generates a navigation staff to navigate $EXIT_TAG through $ROUTE.  
@@ -23,7 +24,8 @@
    > from $START_TIME to $END_TIME, generates agents every $EVERY seconds.  
 
   * $LINER_GENERATE_AGENT_RATIO:
-   > changes the $TOTAL number of agents with multiplying this value. This rule string has specific description rule. Please check examples.  
+   > changes the $TOTAL number of agents with multiplying this value.  
+   > This rule string has specific description rule. Please check examples.  
 
 - The other parameters:  
  * $TAG:
@@ -34,16 +36,22 @@
 
  * $END_TIME:
   > used by TIMEEVERY rule. When the agents generation is finished.  
+
  * $EVERY:
   > used by TIMEEVERY rule. It defines the duration, how many seconds the agents are generated every.  
+
  * $DURATION:
   > duration of generation agents. In $DURATION time, $TOTAL number of agents are generated.  
+
  * $TOTAL:
   > the number of generated agents.  
+
  * $EACH:
   > used by EACHRANDOM. The max number of agents generated on a link.  
+
  * $EXIT_TAG:
   > the goal of generated agents.  
+
  * $ROUTE:
   > routing points that generated agents pass through.  
   
