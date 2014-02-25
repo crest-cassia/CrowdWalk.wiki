@@ -4,9 +4,8 @@
 src/main/main.groovyの一番下に書いてあるのですが，最新のソースだと，tick.txtをCrowdWalkを起動させたディレクトリに出力するはずです．
 * ファイルパスの指定も可能ですが，quickstart.shから起動させるのではなく，下記のようにコマンドするか，quickstart.shで引数の数を3つまで対応するように変更させる必要があります．
 
-> 　java -DPath ～～～ main cui sample/hoge/property.xml ファイルパス
+`java -DPath ～～～ main cui sample/hoge/property.xml ファイルパス`
 
-以下は，ログファイルの意味についてはうろ覚えなのでもし違っていましたら，山下さん補足して頂けますでしょうか？
 
 # time series log
 * time_series_logディレクトリの中に，エージェントとリンクの毎秒の情報を出力(避難時間だけファイルが出力)
