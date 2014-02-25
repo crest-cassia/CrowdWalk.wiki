@@ -1,4 +1,4 @@
-- Rule strings:  
+### Rule strings:  
  * _$EACH_:  
   > generates agents for each tagged links.  
 
@@ -23,7 +23,7 @@
    > This rule string has specific description rule. Please check examples.  
   
   
-- The other parameters:  
+### The other parameters:  
  * $TAG:
   > the tag that agents are generated.  
 
@@ -52,7 +52,7 @@
   > routing points that generated agents pass through.  
    
   
-- examples:  
+### examples:  
  * `EACH,LINK1,18:00:00,60,100,GOAL1`  
 > Generates 100 agents from 18:00:00 to 18:01:00 on each link LINK1. The goal is set to GOAL1.  
 `RANDOM,LINK1,8:00:00,10,1000,GOAL1,CHECKPOINT`   
