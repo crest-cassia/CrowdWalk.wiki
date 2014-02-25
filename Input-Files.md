@@ -56,10 +56,28 @@
   > routing points that generated agents pass through.  
   
 - examples:  
-`EACH,LINK1,18:00:00,60,100,GOAL1  `
-    Generates 100 agents from 18:00:00 to 18:01:00 on each link LINK1. The goal is set to GOAL1.  
-`RANDOM,LINK1,8:00:00,10,1000,GOAL1,CHECKPOINT`  
-    Randomly generates 1000 agents from 8:00:00 to 8:00:10 on link LINK1. The goal is set to GOAL1 through CHECKPOINT.
+`EACH,LINK1,18:00:00,60,100,GOAL1`  
+> Generates 100 agents from 18:00:00 to 18:01:00 on each link LINK1. The goal is set to GOAL1.  
+
+`RANDOM,LINK1,8:00:00,10,1000,GOAL1,CHECKPOINT`   
+> Randomly generates 1000 agents from 8:00:00 to 8:00:10 on link LINK1. The goal is set to GOAL1 through CHECKPOINT.  
+
+`EACHRANDOM,LINK1,9:00:00,30,100,10,GOAL1`  
+> Randomly genrates 100 agents from 9:00:00 to 9:00:30 on links tagged LINK1.
+> The goal is set ot GOAL1. The max number of agents generated on a link is limitted 10.  
+
+`RANDOMALL,LINK1,8:00:00,10,1000,GOAL1,CHECKPOINT`  
+> Randomly generates 1000 agents from 8:00:00 to 8:00:10 on link LINK1.  
+> The goal is set to GOAL1 through the one of the randomly selected CHECKPOINT node.
+
+`TIMEEVERY,LINK1,18:00:00,19:00:00,60,100,GOAL1`  
+> Generates 100 agents from 18:00:00 to 19:00:00 every 60 seconds on links LINK1.  
+> The goal is set to GOAL1.  
+
+`LINER_GENERATE_AGENT_RATIO,5.0`  
+> For all of $TOTAL parameters is multiplied by 5.0.  
+
+If you want to know more details, please check AgentGenerationFile.java file.  
 
 ### Property File
 [Property Fileの項目](Property-File)  
