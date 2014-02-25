@@ -1,14 +1,12 @@
 `<?xml version="1.0" encoding="UTF-8"?>`  
 `<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">`  
-
+`<properties>`  
 以下，エントリーのキーと値のセットで羅列されている．  
-
 `<entry key="hogehoge">fugafuga</entry>`  
 * hogehoge  
- - fugafuga
-  
+ - fugafuga  
 とりあえず，上記のような対応付けで記述していく
-
+  
 * map_file  
  - Map fileへのファイルパス
 * pollution_file  
@@ -44,4 +42,6 @@
 * exit_count  
  - 整数値
 * all_agent_speed_zero_break  
- - true or false
+ - true or false  
+  
+`<properties>`  
