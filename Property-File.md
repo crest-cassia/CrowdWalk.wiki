@@ -6,9 +6,8 @@
 
 `<entry key="hogehoge">fugafuga</entry>`
 
-* hogehoge 
-
- > fugafuga
+* hogehoge  
+ - fugafuga
 
 とりあえず，上記のような対応付けで記述していく
 
