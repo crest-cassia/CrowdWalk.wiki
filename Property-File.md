@@ -3,8 +3,12 @@
 `<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">`
 
 以下，エントリーのキーと値のセットで羅列されている．
+
 `<entry key="hogehoge">fugafuga</entry>`
-* hogehoge => fugafuga
+
+* hogehoge
+ : fugafuga
+
 とりあえず，上記のような対応付けで記述していく
 
 * map_file => Map fileのファイルパス
