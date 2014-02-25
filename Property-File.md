@@ -9,15 +9,19 @@
 * pollution file
 * generation file
 * scenario file
+* randseed
+* random_navigation
+* speed_model
+* density_speed_model_macro_timestep
+
 * timer_enable
 * timer_file
 * interval
-* randseed
 
-***
+* time_series_log
+* time_series_log_path
+* time_series_log_interval
 
-
-
-***
-
-***
+* loop_count
+* exit_count
+* all_agent_speed_zero_break
