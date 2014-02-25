@@ -4,7 +4,7 @@
   
 ### Generation File  
  - Rule strings:  
-  * $EACH:  
+  * > $EACH:  
    * generates agents for each tagged links.  
   * $RANDOM:        generates agents randomly for the tagged links.  
   * $EACHRANDOM:    generates agents randomly for each tagged links. The max number of agents on a link is limitted with $EACH.  
