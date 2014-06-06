@@ -5,7 +5,6 @@ Welcome to the CrowdWalk wiki!
  - [Generation File](Generation-File)
  - [Pollution File]()
  - [Scenario File]()  
-
 * [Output files](Output-Files)
 
 
