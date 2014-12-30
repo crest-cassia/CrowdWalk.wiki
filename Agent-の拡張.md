@@ -1,6 +1,9 @@
 # 拡張に関係するAgentクラスの変数・メソッド
 
 ## EvacuationAgent
+* 初期設定
+  * `initByConf()`: 渡された Config (JSON を読み込んだ Term 形式) から、必要なパラメータ設定を行う。
+    各クラスごとに再定義されるべき。
 * 移動関係
   * `current_link`: 現在のリンク。
   * `prev_node`: リンク上の後方のノード。(direction によって、current_link の fromNode または toNode)
@@ -64,5 +67,11 @@
   + `recordTrail()` : 経由点の記録。
 
 ## CapriciousAgent < NaiveAgent
+* 移動関係
+  + `calcWayCostTo()`: goal までの距離に、ノイズを乗せてコストとする。
+    ノイズの大きさは、margin というパラメータ。
 
 ## BustleAgent < NaiveAgent
+* 移動関係
+  + `calcWayCostTo()`: goal までの距離に、その道の込み具合と、これまでたどった道の忌諱度を加味して返す。
+    混雑回避、同じ道路を通らないという性質を表すためのもの。
