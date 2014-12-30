@@ -26,6 +26,8 @@
   + `direction`: リンク上の向き。toNode に向かっていれば、1.0。fromNode に向かっていれば、-1.0。
   + `preUpdate()`: ここで、スピードを決めている。また、スピードに応じて、移動(? `move_set`)している。
   + `move_set()`: 移動先の場所として `next_position` を決めている。
+    2引数が expected 用。3引数がそれ以外用。中で `navigate()`を呼んでいる。
+    3引数の第三引数は、WaitDirective のためにある。false なら wait に対応する処理をする。
   + `update()`: `move_commit()` を呼んでいる。
   + `move_commit()`: position に next_position を代入。
     ただし、next_position が負あるいはリンクの長さより大きい時
