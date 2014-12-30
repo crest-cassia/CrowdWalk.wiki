@@ -1,5 +1,7 @@
 # 拡張に関係するAgentクラスの変数・メソッド
 ## EvecuationAgent
+* abstract
+  * `
 ## RunningAroundPerson
 * 移動関係
   + `speed`: 移動速度(?)
