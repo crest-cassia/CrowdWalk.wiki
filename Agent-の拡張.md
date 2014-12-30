@@ -60,6 +60,8 @@
     ([2014.12.30 I.Noda] 現状で間違っている可能性大)
 
 ## NaiveAgent < WaitRunningAroundPerson
+* 移動関係
+  + `recordTrail()` : 経由点の記録。
 
 ## CapriciousAgent < NaiveAgent
 
