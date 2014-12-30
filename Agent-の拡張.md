@@ -1,7 +1,9 @@
 # 拡張に関係するAgentクラスの変数・メソッド
 ## EvecuationAgent
-* abstract
-  * `
+* abstract methods
+  * `prepareForSimulation()`: シミュレーションの開始時に呼ばれる。(?)   
+  * `preUpdate()`:
+  * `update()`
 ## RunningAroundPerson
 * 移動関係
   + `speed`: 移動速度(?)
