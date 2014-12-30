@@ -6,6 +6,12 @@
   * `prev_node`: リンク上の後方のノード。(direction によって、current_link の fromNode または toNode)
   * `next_node`: リンク上の前方のノード。(direction によって、current_link の toNode または fromNode)
   * `position`: リンク上の位置。リンクの fromNode からの距離。
+* directive関係
+  + `isKnownDirective()`: routePlan に含まれる directive が、知っている directive かどうかを判定。
+    各エージェントクラスで、必要に応じて再定義しなければならない。
+  + `pushPlaceTagInDirective()`: directive に含まれる経由点タグ情報を取り出す。
+    初期設定で、ゴールまでのダイクストラを行うのに必要。
+    各エージェントクラスで、direcive毎に必要なタグ情報を取り出すよう、このメソッドを再定義しなければならない。
 * abstract methods
   * `prepareForSimulation()`: シミュレーションの開始時に呼ばれる。(?)   
   * `preUpdate()`:
