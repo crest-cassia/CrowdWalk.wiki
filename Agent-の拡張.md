@@ -2,8 +2,11 @@
 
 ## EvacuationAgent
 * 初期設定
-  * `initByConf()`: 渡された Config (JSON を読み込んだ Term 形式) から、必要なパラメータ設定を行う。
+  * `initByConf()`: generation_file に記載されたエージェントの Config (JSON を読み込んだ Term 形式) から、
+    必要なパラメータ設定を行う。
     各クラスごとに再定義されるべき。
+    + Config は、JSON 形式の generation_file では、"agentType" の "config" に記載される。
+    + CSV 形式(Ver.1) では、第3カラムにJSON形式でConfigを記載する。
 * 移動関係
   * `current_link`: 現在のリンク。
   * `prev_node`: リンク上の後方のノード。(direction によって、current_link の fromNode または toNode)
