@@ -27,7 +27,7 @@
 * 移動関係
   + `speed`: 移動速度(?)
   + `direction`: リンク上の向き。toNode に向かっていれば、1.0。fromNode に向かっていれば、-1.0。
-  + `preUpdate()`: ここで、スピードを決めている。また、スピードに応じて、移動(? `move_set`)している。
+  + `preUpdate()`: ここで、スピードを決めている。また、スピードに応じて、移動の予約(`move_set`)をしている。
   + `move_set()`: 移動先の場所として `next_position` を決めている。
     + 2引数が expected 用。3引数がそれ以外用。中で `navigate()`を呼んでいる。
       3引数の第三引数は、WaitDirective のためにある。
@@ -36,7 +36,8 @@
       タグになにか追加で情報を付加する模様。
       これにより、リンクに StopTime という情報が追加される。これにより、間欠的なstop/goを判断。
       これらの定義は、OBNode にある。
-  + `update()`: `move_commit()` を呼んでいる。
+  + `update()`: `preUpdate()` で求めた行動予定を実行する。
+    実際には`move_commit()` を呼んでいる。
   + `move_commit()`: position に next_position を代入。
     ただし、next_position が負あるいはリンクの長さより大きい時
     （リンクを通り過ぎている時）、
