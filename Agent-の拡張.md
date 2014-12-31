@@ -65,6 +65,8 @@
 * 移動関連
   + `preUpdate()`: ここで、WaitDirective の判定を行なっている。
     directive によって、`doWaitUntil()`, `doWaitFor()` を呼び出す。
+    wait しない場合は `super.preUpdate()`、
+   すなわち RunningAroundPerson の `preUpdate()` を実行。
   + `doWaitUntil()`: リンク上のイベントタグを待つ。待っている間は、`doWait()`を呼び出す。
   + `doWaitFor()`: 一定時間過ぎるまで待つ。待っている間は `doWait()` を呼び出す。
   + `doWait()`: 待つ処理。how によって、`scatter()`か`pack()`を呼び出す。
