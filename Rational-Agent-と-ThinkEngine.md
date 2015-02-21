@@ -7,6 +7,7 @@
       "then":<expr>,
       "else":<expr>}
 または
+
      {"":"if",
       "cond":<expr>,
       "then":<expr>}
