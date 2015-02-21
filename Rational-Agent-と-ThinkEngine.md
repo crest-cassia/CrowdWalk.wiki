@@ -1,4 +1,12 @@
 # Rule Syntax
+## 基本 syntax
+
+     <expr> ::= <object> | <atom> | <array>
+     <object> ::= { "":<head>, <slot>:<expr>, <slot>:<expr>,... }
+     <head> ::= 文字列
+     <atom> ::= true | false | null | 文字列
+     <array> ::= [ <expr>, <expr>, ... ]
+
 ## Special Forms
 ### if 式
 
@@ -44,3 +52,33 @@
      [<expr>,<expr>,<expr>,...]
 * `<expr>` を前から順に、最後まで評価していく。
 * 戻り値は、最後に実行した `<expr>`
+
+### true 式
+
+     true
+もしくは
+
+     {"":true}
+* かならず `true` を返す。
+
+### false 式
+
+     false
+もしくは
+
+     {"":false}
+* かならず `false` を返す。
+
+### null 式
+
+     null
+もしくは
+
+     {"":null}
+* かならず `null` を返す。
+
+### quote 式
+
+     {"":quote,
+      "value":<expr>}
+* `<expr>`を評価せずにそのままの値を返す。
