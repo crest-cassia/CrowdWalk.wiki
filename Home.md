@@ -2,6 +2,7 @@ Welcome to the CrowdWalk wiki!
 
 * [Input Files](Input-Files)
  - [Map File]()
+   - [Convert Map File from Other Format](Convert-MapFile)
  - [Generation File](Generation-File)
  - [Pollution File]()
  - [Scenario File]()  
