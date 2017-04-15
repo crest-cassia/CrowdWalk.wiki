@@ -12,7 +12,7 @@ Welcome to the CrowdWalk wiki!
 
 * [なぜ大幅な改造が必要だったのか](なぜ大改造が必要だったのか？)
 
-* [CrowdWalk 京移植、ML](Computer K 用ブランチ (for k))
+* [CrowdWalk 京移植、ML](aaa)
  -   crowdwalk@soum.co.jp
 
 
