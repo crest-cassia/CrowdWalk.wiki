@@ -51,12 +51,12 @@ nodagumi.Itk.UniqIdObjectTable extends HashMap
 ### ソースコード
 ソースコード一式は、https://github.com/crest-cassia/CrowdWalk.git に納めている。
 - ブランチ: 
- - Java 7 : fork
- - Java 6 : fork-work
+  - Java 7 : fork
+  - Java 6 : fork-work
 変更点の詳細は、java6.diff および、java7.diff を参照。
 
 - 納品ソースコード
- - Java 7 バージョンを、CrowdWalk-fork.zip として納品。
+  - Java 7 バージョンを、CrowdWalk-fork.zip として納品。
 ディレクトリ構成は以下の通り。新規に追加したのは result ディレクトリで、結果ファイルを格納している。
 
 - CrowdWalk/crowdwalk/          ベースディレクトリ
