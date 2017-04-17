@@ -1,4 +1,3 @@
-# CrowdWalk のセットアップ
 ## CrowdWalk のセットアップ(for Git Bash on Windows 7)
 ※ McAfee の最新版がインストールされていると Cygwin が正常に動作しなくなるため、Git Bash を使用した環境に変更しました。
 ### 1. GitHub のアカウント取得と crest-cassia のメンバー登録
