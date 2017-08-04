@@ -11,7 +11,17 @@
   * HPCI証明書発行システムメニューで、「代理証明書発行」を選択。
   * 新規のパスフレーズを入力。
 * ログイン
-  * gsissh の入手
+  * GSI-SSHTerm を入手
+    * https://www.hpci.nii.ac.jp/software/
+      * GSI-SSHTerm 0.91i-nii6
+
+  * xxxxxx: gsissh の入手（こちらは、全くうまく行かない。原因、不明）
     * Globus toolkit をダウンロード。
       * http://toolkit.globus.org/toolkit/
-b
+      * "Globus Toolkit Downloads" の "Latest Stable Release: 6.0"
+        * ubuntu を選択。
+        * こいつは、ソフトウェアパッケージのレポジトリをいじるだけ。このあと、synaptic などで、インストール。
+      * synaptic などで、myproxy* あたりをインストール。
+    * myproxy-logon –s portal.hpci.nii.ac.jp –l [HPCI-ID]
+
+      
