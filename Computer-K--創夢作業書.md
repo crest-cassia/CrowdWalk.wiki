@@ -3,7 +3,7 @@
 ### (野田メモ)
 - HPCI ヘルプデスク：  http://www.hpci-office.jp/pages/support
 - HPCI クイックスタートガイド：   http://www.hpci-office.jp/materials/hpci-startguide.pdf
-  * https://drive.google.com/file/d/0B5NlSkJzAN16NjNOZm85VWtfZnc/view?usp=sharing
+  - https://drive.google.com/file/d/0B5NlSkJzAN16NjNOZm85VWtfZnc/view?usp=sharing
 - [京利用手順](Computer-K--Usage-byNoda)
 ### 京へのログイン
 京にログインするためには、HPCI アカウントの発行、フロントエンド Web へのログイン、SSH 公開鍵の登録が必要となる。手順は以下の通り。
