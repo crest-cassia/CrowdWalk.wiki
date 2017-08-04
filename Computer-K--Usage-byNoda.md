@@ -14,7 +14,9 @@
   * GSI-SSHTerm を入手
     * https://www.hpci.nii.ac.jp/software/
       * GSI-SSHTerm 0.91i-nii6
-
+    * 展開。
+    * bin の下に移動。
+    * bash sshterm.sh
   * xxxxxx: gsissh の入手（こちらは、全くうまく行かない。原因、不明）
     * Globus toolkit をダウンロード。
       * http://toolkit.globus.org/toolkit/
