@@ -24,6 +24,6 @@
         * ubuntu を選択。
         * こいつは、ソフトウェアパッケージのレポジトリをいじるだけ。このあと、synaptic などで、インストール。
       * synaptic などで、myproxy* あたりをインストール。
-    * myproxy-logon –s portal.hpci.nii.ac.jp –l [HPCI-ID]
+    * myproxy-logon -s portal.hpci.nii.ac.jp -l [HPCI-ID]
 
       
