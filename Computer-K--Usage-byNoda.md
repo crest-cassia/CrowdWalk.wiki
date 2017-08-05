@@ -29,6 +29,7 @@
         * ubuntu を選択。
         * こいつは、ソフトウェアパッケージのレポジトリをいじるだけ。このあと、synaptic などで、インストール。
       * synaptic などで、myproxy* あたりをインストール。
+      * mkdir -p ~/.globus/certificates
     * myproxy-logon -s portal.hpci.nii.ac.jp -l [HPCI-ID]
 
       
