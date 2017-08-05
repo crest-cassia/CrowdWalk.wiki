@@ -31,7 +31,6 @@
         * ubuntu を選択。
         * こいつは、ソフトウェアパッケージのレポジトリをいじるだけ。このあと、synaptic などで、インストール。
       * synaptic などで、myproxy* あたりをインストール。
-      * mkdir -p ~/.globus/certificates
       * HPCI認証局のダウンロード
         * https://www.hpci.nii.ac.jp/ca/
         * HPCI 認証局の自己署名証明書
@@ -40,6 +39,12 @@
           * →画面のリンク「Signing Policy」からファイル hpcica.signing_policy.zip を取得
         * 失効リスト
           * →画面のリンク「CRL ダウンロード」からファイル hpcica.crl を取得
+        * インストール
+          * $ mkdir -p ~/.globus/certificates
+          * $ cd ~/.globus/certificates
+          * $ unzip hpcica.pem.zip
+          * $ unzip hpcica.signing_policy.zip
+          * $ mv hpcica.crl `openssl crl -in hpcica.crl -noout -hash`.r0
     * myproxy-logon -s portal.hpci.nii.ac.jp -l [HPCI-ID]
 
       
