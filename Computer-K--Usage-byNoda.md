@@ -1,3 +1,7 @@
+- HPCI ヘルプデスク：  http://www.hpci-office.jp/pages/support
+- HPCI クイックスタートガイド：   http://www.hpci-office.jp/materials/hpci-startguide.pdf
+  - https://drive.google.com/file/d/0B5NlSkJzAN16NjNOZm85VWtfZnc/view?usp=sharing
+
 # 課題応募
 # 初めてのログイン
 * 電子証明書の発行 （年1回）
