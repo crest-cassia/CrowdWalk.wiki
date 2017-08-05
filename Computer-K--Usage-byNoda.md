@@ -1,6 +1,8 @@
 - HPCI ヘルプデスク：  http://www.hpci-office.jp/pages/support
 - HPCI クイックスタートガイド：   http://www.hpci-office.jp/materials/hpci-startguide.pdf
   - https://drive.google.com/file/d/0B5NlSkJzAN16NjNOZm85VWtfZnc/view?usp=sharing
+- HPCI ログインマニュアル：   http://www.hpci-office.jp/materials/hpci-ca01-001.pdf
+  - https://drive.google.com/file/d/0B5NlSkJzAN16WEgtaHRjN1Q5dkk/view?usp=sharing
 
 # 課題応募
 # 初めてのログイン
