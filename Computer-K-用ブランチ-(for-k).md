@@ -1,2 +1,3 @@
 - [創夢作業報告](Computer-K--創夢作業書)
   - crowdwalk@soum.co.jp
+- (野田メモ) [京利用手順](Computer-K--Usage-byNoda)
