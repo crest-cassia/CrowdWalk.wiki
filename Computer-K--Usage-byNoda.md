@@ -3,6 +3,8 @@
   - https://drive.google.com/file/d/0B5NlSkJzAN16NjNOZm85VWtfZnc/view?usp=sharing
 - HPCI ログインマニュアル：   http://www.hpci-office.jp/materials/hpci-ca01-001.pdf
   - https://drive.google.com/file/d/0B5NlSkJzAN16WEgtaHRjN1Q5dkk/view?usp=sharing
+- マニュアル類: http://www.hpci-office.jp/pages/hpci_manuals
+
 
 # 課題応募
 # 初めてのログイン
