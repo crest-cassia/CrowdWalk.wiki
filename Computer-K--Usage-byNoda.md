@@ -46,7 +46,7 @@
           * $ cd ~/.globus/certificates
           * $ unzip hpcica.pem.zip
           * $ unzip hpcica.signing_policy.zip
-          * $ mv hpcica.crl `openssl crl -in hpcica.crl -noout -hash`.r0
+          * <$ mv hpcica.crl `openssl crl -in hpcica.crl -noout -hash`.r0>
     * % myproxy-logon -s portal.hpci.nii.ac.jp -l [HPCI-ID]
     * % gsissh -p 2222 k.aics.riken.jp
       * 初回は、~/.ssh/ の下に何かないとか怒られる。２回目以降は、多分大丈夫。
