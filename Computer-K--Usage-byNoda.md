@@ -26,7 +26,7 @@
     * bin の下に移動。
     * bash sshterm.sh
       * ログインサーバ: k.aics.riken.jp
-  * xxxxxx: gsissh の入手（こちらは、全くうまく行かない。原因、不明）
+  * gsissh の入手
     * Globus toolkit をダウンロード。
       * http://toolkit.globus.org/toolkit/
       * "Globus Toolkit Downloads" の "Latest Stable Release: 6.0"
