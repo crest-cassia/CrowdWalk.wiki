@@ -23,7 +23,7 @@
     * 展開。
     * bin の下に移動。
     * bash sshterm.sh
-    * （ログインサーバが何かわからず、ペンディング中）
+      * ログインサーバ: k.aics.riken.jp
   * xxxxxx: gsissh の入手（こちらは、全くうまく行かない。原因、不明）
     * Globus toolkit をダウンロード。
       * http://toolkit.globus.org/toolkit/
