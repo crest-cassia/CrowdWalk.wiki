@@ -4,6 +4,9 @@
 - HPCI ログインマニュアル：   http://www.hpci-office.jp/materials/hpci-ca01-001.pdf
   - https://drive.google.com/file/d/0B5NlSkJzAN16WEgtaHRjN1Q5dkk/view?usp=sharing
 - マニュアル類: http://www.hpci-office.jp/pages/hpci_manuals
+  - 京利用関係：  https://www.hpci-office.jp/k-computer/user-info/
+    - または、  「京」利用者ポータル > ドキュメント > 利用手引書 > スタートアップガイド 2017/4/21
+
 
 
 # 課題応募
