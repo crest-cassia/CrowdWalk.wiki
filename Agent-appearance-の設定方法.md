@@ -39,6 +39,7 @@ agent_appearance_file 項目に Agent appearance ファイルのパスを指定�
 |model|SpeedModel|エージェントの歩行速度に応じて色を変える|－|
 |2D_View|RoundAgent|丸いエージェント|SpeedModel|
 ||SquareAgent|四角いエージェント|SpeedModel|
+||TriangleAgent|進行方向を向いて進む三角形のエージェント|SpeedModel|
 |3D_View|SphereAgent|球体エージェント|SpeedModel|
 ||CubeAgent|立方体エージェント|SpeedModel|
 
