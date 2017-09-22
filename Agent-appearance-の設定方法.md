@@ -42,6 +42,7 @@ agent_appearance_file 項目に Agent appearance ファイルのパスを指定�
 ||TriangleAgent|進行方向を向いて進む三角形のエージェント|SpeedModel|
 |3D_View|SphereAgent|球体エージェント|SpeedModel|
 ||CubeAgent|立方体エージェント|SpeedModel|
+||PlaneTriangleAgent|進行方向を向いて進む平面三角形のエージェント|SpeedModel|
 
 #### Agent appearance ファイルの記述例
 ~~~
