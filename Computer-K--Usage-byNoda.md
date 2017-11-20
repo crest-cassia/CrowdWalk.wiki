@@ -58,5 +58,5 @@
 
    * 使用済み資源の確認方法
      * ログイン時に、
->       Resource usage :   9% of   170000 NodeHour (Total) 
->       Disk usage     : Data 0%(vol81) / Scratch  0% 
+       >       Resource usage :   9% of   170000 NodeHour (Total) 
+       >       Disk usage     : Data 0%(vol81) / Scratch  0% 
