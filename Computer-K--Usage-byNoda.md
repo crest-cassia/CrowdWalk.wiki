@@ -53,4 +53,10 @@
     * % myproxy-logon -s portal.hpci.nii.ac.jp -l [HPCI-ID]
     * % gsissh -p 2222 k.aics.riken.jp
       * 初回は、~/.ssh/ の下に何かないとか怒られる。２回目以降は、多分大丈夫。
-      
+      * 課題を使い分けるためには、login ID を分ける。つまり、
+        * % gsissh -p 2222 -l [LocalAccount] k.aics.riken.jp
+
+   * 使用済み資源の確認方法
+     * ログイン時に、
+>       Resource usage :   9% of   170000 NodeHour (Total) 
+>       Disk usage     : Data 0%(vol81) / Scratch  0% 
