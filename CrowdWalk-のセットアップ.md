@@ -12,9 +12,9 @@ Issues に書き込むためにはアカウントが必要となります。
 
 注意: Cygwin も使用する場合には、何らかの工夫をしないと Cygwin が環境変数 HOME のディレクトリから起動してしまう。
 ### 4. Java のインストール
-Oracle のサイト(<http://www.oracle.com/technetwork/index.html> の下の方にある "Download Java for Developers" をクリック)から実行環境に合った Java SE の JDK 8 をダウンロードしてインストールする。**(JDK 9 には未対応)**
+Oracle のサイト(<http://www.oracle.com/technetwork/index.html> の下の方にある "Download Java for Developers" をクリック)から実行環境に合った Java SE の JDK 9 をダウンロードしてインストールする。
 ### 5. ユーザー環境変数 JAVA_HOME に JDK のパスを設定
-例) C:\Program Files\Java\jdk1.8.0_121
+例) C:\Program Files\Java\jdk-9.0.4
 ### 6. Gradle のインストール
 Gradle のダウンロードページ(<https://gradle.org/releases>) から Release 最新版のバイナリ ZIP をダウンロードする。  
 ホームディレクトリにダウンロードした ZIP を展開する。(後からでも可能)  
