@@ -1,4 +1,4 @@
-[OpenStreetMap](https://openstreetmap.jp/) をマップエディタから読み込んで CrowdWalk のマップデータとして利用する事ができます。  
+[OpenStreetMap](https://openstreetmap.jp/) をマップエディタで読み込んで CrowdWalk のマップデータとして利用する事ができます。  
 読み込み方法は2通りあり、OSM XML 形式のファイルを使用するか、または Web サービスを利用して直接ダウンロードします。
 
 ## 制限事項
