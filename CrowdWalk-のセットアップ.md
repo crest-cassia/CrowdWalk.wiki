@@ -80,7 +80,7 @@ gradle -v
 ```
 git clone https://github.com/crest-cassia/CrowdWalk.git
 ```
-を実行して GitHub から CrowdWalk をダウンロードする。(ID とパスワードの入力を求められる)
+を実行して GitHub から CrowdWalk をダウンロードする。
 ### 13. CrowdWalk のビルド
 コマンドラインで
 ```
