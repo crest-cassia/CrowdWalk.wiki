@@ -178,3 +178,24 @@ git checkout .
 ~~~
 gradle
 ~~~
+
+# サンプルの実行
+
+CrowdWalk/crowdwalk/sample ディレクトリにシミュレーションのサンプルファイルが用意されています。  
+<sub>※サンプルの中にはログファイルを出力するものもあるため実行には注意してください。</sub>
+
+以下に実行手順を二つ示します。いずれも実行は CrowdWalk の作業ディレクトリからおこないます。
+
+## basic-sample
+
+3D グラフィックモードでシミュレータを起動します。
+~~~
+sh quickstart.sh sample/basic-sample/properties.json -g
+~~~
+
+シミュレータが表示されます。
+![basic_sample](https://user-images.githubusercontent.com/6541505/42440198-f99662f0-839f-11e8-9caf-b0c5c18598fb.png)
+
+1. ![step_button](https://user-images.githubusercontent.com/6541505/42440232-188b07ec-83a0-11e8-902f-433fd7c5433b.png)
+ ボタンをクリックしてください。
+1. ![step_button](https://user-images.githubusercontent.com/6541505/42440232-188b07ec-83a0-11e8-902f-433fd7c5433b.png) ボタンを何度かクリックしてシミュレーションを進めてください。1秒ずつ時間が進んでいきます。これをステップ実行といいます。
