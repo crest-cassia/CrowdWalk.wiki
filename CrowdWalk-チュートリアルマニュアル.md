@@ -9,19 +9,18 @@
 
 ### ネットワークマップ
 
-- ネットワークマップとはシミュレーションの舞台となる空間データの事です。
+- ネットワークマップとは、シミュレーションの舞台となる空間を定義したデータの事です。
 - リンクとノードにより構成されたネットワーク構造を持ちます。災害エリアやポリゴンデータを含む場合もあります。
     - リンク - 長さと幅を持つ直線状の領域で、道路や廊下、部屋などに相当します。内部に複数の仮想レーンを持ち、エージェントはこの仮想レーンの上を移動します。
     - ノード - 座標と標高(あまり使われない)を持つ点です。リンクの終端、または接続点となります。
-    - 災害エリア - 津波や洪水による浸水、または有害ガスの発生を示す矩形領域です。
-    - ポリゴンデータ - 「三角形メッシュ」と「平面ポリゴン」の2種類があり、構造物や河川・海面の表示に使います。
+    - 災害エリア - 津波や洪水による浸水、または有害ガスの発生を示す矩形領域です。エージェントの移動速度や生死に影響を与えます。
+    - ポリゴンデータ - 3D 用と 2D 用の2種類のタイプがあり、構造物や河川・海面の表示に使います。
 
 ### エージェント
 
 - エージェントは人の歩行をシミュレーションします。
-- リンクの混雑状況などにより移動速度が変化します。
+- ソーシャルフォースモデルにより移動速度を計算しています。
 - エージェントの移動ルートに付いて:
-    - シミュレーションを開始すると最初に各地点(ノード)同士の最短ルートが計算されます。
     - 基本的にエージェントは発生地点からゴール地点までの最短ルートを進みます。ただし途中の経由地点が設定されている場合は、最短ルートで経由地点を通過しながらゴールに向かいます。つまりエージェントの移動ルートはシミュレーション開始時に予め決まっています。
     - 設定によりエージェントの移動ルールに特性を持たせる事も出来ます。その場合は上記の限りではありません。
 
@@ -79,7 +78,7 @@ EACH TEST 19:00:00 1 10 EXIT,ag03829,19:00:00,240,19:01:17,317,00:01:17,77
 
 - コマンドラインシェル
     - CrowdWalk をコマンドラインから起動するシェルスクリプトを実行します。
-    - Bourne Shell のシェルスクリプトが実行できるシェルであれば何でもよいですが、どれを使ったらよいか分からない場合は Bash を使ってください。以降の解説は Bash の使用を前提におこなっています。
+    - Bourne Shell のシェルスクリプトが実行できるシェルであれば何でもよいですが、どれを使ったらよいか分からない場合は Bash を使ってください。以降の解説では Bash の使用を前提にしています。
     - CrowdWalk を正常にコンパイル・実行するために以下の環境変数の設定が必要です。
 ~~~
 export LANG=ja_JP.UTF-8
@@ -189,10 +188,10 @@ gradle
 
 # サンプルの実行
 
-sample ディレクトリにシミュレーションのサンプルファイルが用意されています。  
+sample ディレクトリにシミュレーションのサンプルファイルがいくつか用意されています。  
 <sub>※サンプルの中にはログファイルを出力するものもあるため注意してください。</sub>
 
-以下に実行手順を二つ示します。いずれも実行は CrowdWalk の作業ディレクトリ(~/CrowdWalk/crowdwalk)からおこないます。
+以下に実行手順を二つ示します。操作方法についても簡単に説明します。いずれも実行は CrowdWalk の作業ディレクトリ(~/CrowdWalk/crowdwalk)からおこないます。
 
 ## basic-sample
 
@@ -201,9 +200,40 @@ sample ディレクトリにシミュレーションのサンプルファイル�
 sh quickstart.sh sample/basic-sample/properties.json -g
 ~~~
 
-シミュレータが表示されます。
-![basic_sample](https://user-images.githubusercontent.com/6541505/42440198-f99662f0-839f-11e8-9caf-b0c5c18598fb.png)
+シミュレータが起動してウィンドウが開きます。
+![basic_sample_window01](https://user-images.githubusercontent.com/6541505/42618906-522f00ea-85f1-11e8-85c0-512a6527f9a9.png)
 
-1. ![step_button](https://user-images.githubusercontent.com/6541505/42440232-188b07ec-83a0-11e8-902f-433fd7c5433b.png)
- ボタンをクリックしてください。
-1. ![step_button](https://user-images.githubusercontent.com/6541505/42440232-188b07ec-83a0-11e8-902f-433fd7c5433b.png) ボタンを何度かクリックしてシミュレーションを進めてください。1秒ずつ時間が進んでいきます。これをステップ実行といいます。
+![step_button]() ボタンをクリックしてください。シミュレーションが開始されてエージェントが発生します。
+![basic_sample_window02](https://user-images.githubusercontent.com/6541505/42618926-68829604-85f1-11e8-9619-c6375b3e09eb.png)
+●状に表示されているのがエージェントです。一直線上に並んでいないのはレーン数分並列に歩いているためです。(元々ちょっとズレて表示される傾向もあります)  
+エージェントは移動速度によって緑から赤へと色が変化します。
+
+![3d_step_button](https://user-images.githubusercontent.com/6541505/42618943-7816236a-85f1-11e8-95d3-3a715fa5cc64.png) ボタンを何度かクリックしてください。シミュレーションが1秒ずつ進行していきます。これをステップ実行といいます。
+![basic_sample_window03](https://user-images.githubusercontent.com/6541505/42618979-9f5c7e60-85f1-11e8-87b8-f1539050613b.png)
+
+次に ![3d_start_button](https://user-images.githubusercontent.com/6541505/42619001-b48b360a-85f1-11e8-85e6-8439a247c35f.png) ボタンをクリックしてください。![3d_start_button](https://user-images.githubusercontent.com/6541505/42619001-b48b360a-85f1-11e8-85e6-8439a247c35f.png) ボタンが ![3d_pause_button](https://user-images.githubusercontent.com/6541505/42619066-f0d6ec3a-85f1-11e8-977f-040ad9f72c82.png) ボタンに切り替わり、シミュレーションがあっという間に進行して終了します。
+![basic_sample_window04](https://user-images.githubusercontent.com/6541505/42619088-00804f5a-85f2-11e8-9944-789f5bd49a3f.png)
+
+![3d_pause_button](https://user-images.githubusercontent.com/6541505/42619066-f0d6ec3a-85f1-11e8-977f-040ad9f72c82.png) ボタンをクリックして ![3d_start_button](https://user-images.githubusercontent.com/6541505/42619001-b48b360a-85f1-11e8-85e6-8439a247c35f.png) に戻してから ![3d_reset_button](https://user-images.githubusercontent.com/6541505/42619169-398d1efe-85f2-11e8-8a9f-9535817aafb8.png)
+ ボタンをクリックしてください。シミュレータが一旦終了して再起動します。
+
+wait と表示されたスクロールバーを右端まで移動して値を 300 にしてから ![3d_start_button](https://user-images.githubusercontent.com/6541505/42619001-b48b360a-85f1-11e8-85e6-8439a247c35f.png) ボタンをクリックしてください。今度はシミュレーションがゆっくり進行していきます。ステップ毎に 300 ミリ秒時間を置いているためです。
+![basic_sample_window05](https://user-images.githubusercontent.com/6541505/42619211-57b1a60c-85f2-11e8-9924-2798650ed851.png)
+
+シミュレーションが終了する前に ![3d_pause_button](https://user-images.githubusercontent.com/6541505/42619066-f0d6ec3a-85f1-11e8-977f-040ad9f72c82.png) ボタンをクリックしてください。シミュレーションが一時停止します。![3d_start_button](https://user-images.githubusercontent.com/6541505/42619001-b48b360a-85f1-11e8-85e6-8439a247c35f.png) ボタンをクリックするとシミュレーションが再開します。
+
+マップが表示されている画面上でマウスの左ボタンを押しながらドラッグしてください。画面の中心を基準にしてマップが回転します。右ボタンを押しながらドラッグした場合にはマップが水平移動します。
+![basic_sample_window06](https://user-images.githubusercontent.com/6541505/42619268-86a5d406-85f2-11e8-931d-a2f1da3980df.png)
+
+次にマウスホイールを前後に回してください。表示スケールが変わってマップに近づいたり遠ざかったりしている様に見えるはずです。
+![basic_sample_window07](https://user-images.githubusercontent.com/6541505/42619285-9159684a-85f2-11e8-9130-eb700ac3b03f.png)
+
+次に ![3d_view_tab](https://user-images.githubusercontent.com/6541505/42619314-aa0f0db8-85f2-11e8-9f77-4c6b1c303316.png) をクリックしてタブパネルを View に切り替えてください。
+![basic_sample_window08](https://user-images.githubusercontent.com/6541505/42619300-9dbbd0d2-85f2-11e8-961c-b84f76bff179.png)
+
+![3d_centering_with_scaling](https://user-images.githubusercontent.com/6541505/42619333-b88485d0-85f2-11e8-8510-37498523178f.png) ボタンをクリックすると最初の表示状態に戻ります。
+![basic_sample_window09](https://user-images.githubusercontent.com/6541505/42619341-c155ee92-85f2-11e8-9ed8-c974c1ac7196.png)
+
+Help メニューの Quick reference でシミュレータの操作方法の一覧を確認する事が出来ます。
+![basic_sample_window10](https://user-images.githubusercontent.com/6541505/42620475-fc82be66-85f5-11e8-9bde-d14f3f7a2f95.png)
+
