@@ -617,6 +617,120 @@ File メニューで Save map を選択してマップファイルに保存し�
 
 # ジェネレーションファイルの作成
 
+## 設定項目
+
+ジェネレーションファイルには以下の設定項目があります。
+
+- 生成ルール(rule)
+- ルール名(name)
+- エージェントクラス名(agentType/className)
+- 速度モデル(speedModel)
+- 発生場所(startPlace)
+- 発生時刻(startTime)
+- 発生終了時刻(everyEndTime) - TIMEEVERY 専用
+- 発生時刻間隔(everySeconds) - TIMEEVERY 専用
+- 発生期間(duration)
+- 発生人数(total)
+- リンク上に発生するエージェントの最大人数(maxFromEach) - EACHRANDOM 専用
+- ゴール(goal)
+- 経由地(plannedRoute)
+- エージェントに付与するタグ(condition)
+- 個別パラメータ(individualConfig) - INDIVIDUAL 専用
+
+#### 【生成ルール】
+
+エージェントの生成ルールです。
+
+設定のキー: rule  
+設定値: EACH, RANDOM, TIMEEVERY, INDIVIDUAL, RUBY
+
+- **EACH**  
+    指定したタグを持つすべてのリンクとノードから、各々指定した数のエージェントが出発する。
+- **RANDOM**  
+    指定したタグを持つすべてのリンクとノードから、ランダムにエージェントが出発する。  
+    エージェントの総数は指定した数(total)となる。
+- **EACHRANDOM**  
+    RANDOMと同じだが、タグを持つ各リンク・ノードからは、最低1エージェントは出発する。（エージェントの出発しないリンク・ノードはない）
+- **TIMEEVERY**  
+    指定した時間区間のすべてのタイムステップに於いて、指定したタグを持つすべてのリンクから、各々指定した数のエージェントが出発する。  
+    EACH を、時間区間全て分コピーしたものと同じ。
+- **INDIVIDUAL**  
+    individualConfig によって、個別のパラメータ、開始時刻で エージェントを生成される。  
+    individualConfig によって指定されないものは、ルール共通の パラメータが指定される。
+- **RUBY**  
+    Ruby script による generation を行う。  
+    "class" で指定された Ruby のクラス(AgentFactoryBase class の派生クラス) のインスタンスが生成される。  
+    "config" に、このルール専用のパラメータをJSONで指定できる。
+
+#### ルール名
+
+ルールの識別に使われる名前です。  
+省略すると rule の index (前から順につけられた番号の文字列)が付けられます。
+
+設定のキー: name  
+設定値: 任意の文字列
+
+#### エージェントクラス名
+
+エージェントの性質を表す名前です。  
+ソースコードのエージェントクラス名に相当します。
+
+設定のキー: agentType/className  
+設定値: NaiveAgent, CapriciousAgent, BustleAgent, RationalAgent, RubyAgent
+
+- **NaiveAgent**  
+    素朴なエージェント。各種エージェントクラスのベースにするもの。
+- **CapriciousAgent**  
+    気まぐれなエージェント。
+- **BustleAgent**  
+    せわしないエージェント。
+- **RationalAgent**  
+    理性のある、ルールに基づいて行動するエージェント。
+- **RubyAgent**  
+    制御に Ruby スクリプトを呼び出すエージェント。
+
+クラス継承関係と追加パラメータ:
+- NaiveAgent
+    - CapriciousAgent  
+        &emsp;"margin" : __double__ - 距離コストに重畳するノイズの大きさ。一様乱数。
+    - BustleAgent  
+        &emsp;"weight" : __double__ - 混雑度合いの重視度を表す値。  
+        &emsp;"trail" : __double__ - すでに通った道を避ける度合い。
+        - RationalAgent  
+            &emsp;"margin" : __double__ - 距離コストに重畳するノイズの大きさ。一様乱数。  
+            &emsp;"rule" : __ThinkRule__ - 思考ルール: 「Rational Agent と ThinkEngine」参照
+            - RubyAgent  
+                &emsp;"rubyAgentClass" : __String__ - Ruby 内でのクラス名
+
+#### 速度モデル
+
+エージェントの速度計算モデルです。
+
+設定のキー: speedModel  
+設定値: LANE, PLAIN, CROSSING
+
+- **LANE**  
+    前方一人の SocialForce しか考えない。
+- **PLAIN**  
+    ある程度前方までの順方向・逆方向の SocialForce を計算。
+- **CROSSING**  
+    PlainModel に加え、node における交差する人流の force も計算。
+
+#### 発生場所
+
+エージェントを発生させるリンクまたはノードです。タグで指定します。  
+そのタグが付いたリンクまたはノードが複数ある場合には、該当するリンクまたはノードすべてからこのルールに従ってエージェントが発生します。
+
+設定のキー: startPlace  
+設定値: リンクまたはノードのタグ
+
+#### 発生時刻
+
+エージェントの発生を開始する時刻です。
+
+設定のキー: startTime  
+設定値: 時:分 または 時:分:秒 形式
+
 ## エージェントのシナリオ
 
 ジェネレーションファイルの作成に当たって、まず basic-sample でのエージェントの発生条件・振る舞い・目的地を具体的に定義してみます。
@@ -631,7 +745,7 @@ File メニューで Save map を選択してマップファイルに保存し�
 
 ## CSV形式のジェネレーションファイル作成
 
-CSV 形式のジェネレーションファイルは旧形式のため詳細な設定が出来ません。しかし Excel 等を使って表形式で編集する事が出来るため、大量の設定を含むジェネレーションファイルの作成やメンテナンスが楽になるというメリットがあります。
+CSV 形式のジェネレーションファイルは旧形式のため詳細な設定は出来ません。しかし Excel 等を使って表形式で編集する事が出来るため、大量の設定を含むジェネレーションファイルの作成やメンテナンスが楽になるというメリットがあります。
 
 基本的な書式は次の通りです。条件の異なる設定を何行でも書く事が出来ます。
 ~~~
