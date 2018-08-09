@@ -18,7 +18,7 @@
 - [マップファイルの作成](#マップファイルの作成)
 - [ジェネレーションファイルの作成](#ジェネレーションファイルの作成)
 - [シナリオファイルの作成](#シナリオファイルの作成)
-- プロパティファイルの作成
+- [プロパティファイルの作成](#プロパティファイルの作成)
 
 # CrowdWalkとは
 
@@ -383,7 +383,7 @@ JSON 形式と XML 形式(旧形式)があります。XML 形式は非推奨で�
 1. ノードとリンクにタグを付加。
 
 始めにマップファイルを作成するための準備として保存先のディレクトリを作成します。  
-このディレクトリには設定ファイルやデータファイルも保存されます。まず、マップの元となる画像ファイルをコピーします。
+このディレクトリにはマップファイル以外にも各種設定ファイルやデータファイルが保存されます。まず、マップの元となる画像ファイルをコピーします。
 
 コマンドラインで以下のコマンドを実行してください。
 ~~~
@@ -646,15 +646,15 @@ File メニューで Save map を選択してマップファイルに保存し�
 デフォルト値: EACH
 
 - **EACH**  
-    指定したタグを持つすべてのリンクとノードから、それぞれ発生人数(total)分のエージェントが発生する。  
+    指定したタグを持つすべてのリンクとノードから、それぞれ発生人数(total)のエージェントが発生する。  
+    エージェントの総数は、発生したリンク・ノード数×発生人数(total)となる。
 - **RANDOM**  
     指定したタグを持つすべてのリンクとノードから、ランダムにエージェントが発生する。  
     エージェントの総数は発生人数(total)となる。
 - **EACHRANDOM**  
     RANDOMと同じだが、タグを持つ各リンク・ノードからは、最低1エージェントは発生する。（エージェントの発生しないリンク・ノードはない）
 - **TIMEEVERY**  
-    指定した時間区間のすべてのタイムステップに於いて、指定したタグを持つすべてのリンクから、それぞれ発生人数(total)分のエージェントが発生する。  
-    発生時刻(startTime)から発生時刻間隔(everySeconds)周期で発生終了判定時刻(everyEndTime)までの間、**EACH** を繰り返す。
+    **注意! バグのため現在この機能は使用できません。**
 - **INDIVIDUAL**  
     individualConfig によって、個別のパラメータ、開始時刻でエージェントが生成される。  
     individualConfig によって指定されないものは、ルール共通のパラメータが指定される。
@@ -743,7 +743,7 @@ CrowdWalk のソースコードのエージェントクラス名に相当しま�
 
 #### 8. 発生時刻間隔
 
-生成ルールが TIMEEVERY の時に、再びエージェントの発生を開始する周期です。  
+生成ルールが TIMEEVERY の時の、エージェント発生サイクルの周期です。  
 発生期間(duration)よりも短くならない様にしてください。
 
 設定のキー: everySeconds  
@@ -819,7 +819,7 @@ INDIVIDUAL 専用。
 
 設定のキー: individualConfig
 
-## エージェントのシナリオ
+## エージェントの発生からゴールまでのシナリオ
 
 ジェネレーションファイルの作成に当たって、まず basic-sample でのエージェントの発生条件・振る舞い・目的地を具体的に定義してみます。
 
@@ -895,10 +895,11 @@ ROOM1,07:30,1,5,EXIT,WAIT_UNTIL(HALLWAY_1,SCATTER,RESUME)
 ROOM2,07:30,1,5,EXIT,WAIT_FOR(HALLWAY_2,PACK,30)
 ROOM3,07:30,1,5,EXIT
 ~~~
+この内容をテキストエディタで作成して "practice" ディレクトリに "test_generation.csv" というファイル名で保存してください。
 
 ## JSON形式のジェネレーションファイル作成
 
-JSON 形式のジェネレーションファイルの書式は、先頭行に `#{"version": 2}` を付けて(省略不可)、配列の中に個々の設定をオブジェクトで定義します。[AgentFactoryList.java](https://github.com/crest-cassia/CrowdWalk/blob/master/crowdwalk/src/main/java/nodagumi/ananPJ/Agents/Factory/AgentFactoryList.java) の、冒頭のコメントを参照してください。
+JSON 形式のジェネレーションファイルの書式は、先頭行に `#{"version": 2}` を付けて(省略不可)、配列の中に個々の設定をオブジェクトで記述します。[AgentFactoryList.java](https://github.com/crest-cassia/CrowdWalk/blob/master/crowdwalk/src/main/java/nodagumi/ananPJ/Agents/Factory/AgentFactoryList.java) の、冒頭のコメントを参照してください。
 
 **生成ルール**は EACH なので `"rule":"EACH"` とします。  
 表記方法を明示するため今回はデフォルト値でも省略はしません。
@@ -987,16 +988,346 @@ ROOM3 には経由地も待機設定もないので `"plannedRoute":[]` とし�
     }
 ]
 ~~~
+この内容をテキストエディタで作成して "practice" ディレクトリに "test_generation.v2.json" というファイル名で保存してください。
 
 <br />
 <br />
 
 # シナリオファイルの作成
 
+## イベント
+
+シナリオファイルの中で使用できるイベントには以下のものがあります。
+1. **Initiate**
+1. **Finish**
+1. **Alert**
+1. **AddTag**
+1. **RemoveTag**
+1. **ShutOff**
+1. **OpenGate**
+1. **CloseGate**
+1. **Dump**
+1. **Null**
+1. **Pause**
+
+#### 1. Initiate
+
+シミュレーションを開始します。
+
+書式:
+~~~~
+{
+    "type" : "Initiate",
+    "atTime" : __Time__
+}
+~~~~
+__Time__ ::= "hh:mm:ss"
+
+#### 2. Finish
+
+シミュレーションを終了します。
+
+書式:
+~~~~
+{
+    "type" : "Finish",
+    "atTime" : __Time__
+}
+~~~~
+__Time__ ::= "hh:mm:ss"
+
+#### 3. Alert
+
+指定した場所のエージェントにメッセージを伝えます。
+
+書式:
+~~~~
+{
+    "type" : "Alert",
+    "atTime" : __Time__,
+    ("placeTag" : __Tag__, | "placeId" : __Int__,)
+    ("onoff" : ( true | false ),)?
+    "message" : __String__
+}
+~~~~
+__Time__ ::= "hh:mm:ss"  
+"placeTag" もしくは "placeId" のいずれかを指定する。  
+"message" の利用は RationalAgent の listenAlert を参照。
+
+#### 4. AddTag
+
+リンクまたはノードにタグを追加します。
+
+書式:
+~~~~
+{
+    "type" : "AddTag",
+    "atTime" : __Time__,
+    ("placeTag" : __Tag__, | "placeId" : __Int__,)
+    ("onoff" : ( true | false ),)?
+    "noticeTag" : __Tag__
+}
+~~~~
+__Time__ ::= "hh:mm:ss"  
+"placeTag" もしくは "placeId" のいずれかを指定する。
+
+#### 5. RemoveTag
+
+リンクまたはノードからタグを除去します。
+
+書式:
+~~~~
+{
+    "type" : "RemoveTag",
+    "atTime" : __Time__,
+    ("placeTag" : __Tag__, | "placeId" : __Int__,)
+    ("onoff" : ( true | false ),)?
+    "noticeTag" : __Tag__
+}
+~~~~
+__Time__ ::= "hh:mm:ss"  
+"placeTag" もしくは "placeId" のいずれかを指定する。
+
+#### 6. ShutOff
+
+指定した場所のエージェント生成をやめます。
+
+書式:
+~~~~
+{
+    "type" : "ShutOff",
+    "atTime" : __Time__,
+    ("placeTag" : __Tag__, | "placeId" : __Int__,)
+}
+~~~~
+__Time__ ::= "hh:mm:ss"  
+"placeTag" もしくは "placeId" のいずれかを指定する。
+
+#### 7. OpenGate
+
+指定したタグを持つリンク・ノードの、指定したタグのゲートを開きます。
+
+書式:
+~~~~
+{
+    "type" : "OpenGate",
+    "atTime" : __Time__,
+    ("placeTag" : __Tag__, | "placeId" : __Int__,)
+    "gateTag" : __Tag__
+}
+~~~~
+__Time__ ::= "hh:mm:ss"  
+"placeTag" もしくは "placeId" のいずれかで場所を指定する。
+
+#### 8. CloseGate
+
+指定したタグを持つリンク・ノードの、指定したタグのゲートを閉じます。
+
+書式:
+~~~~
+{
+    "type" : "CloseGate",
+    "atTime" : __Time__,
+    ("placeTag" : __Tag__, | "placeId" : __Int__,)
+    "gateTag" : __Tag__
+}
+~~~~
+__Time__ ::= "hh:mm:ss"  
+"placeTag" もしくは "placeId" のいずれかで場所を指定する。
+
+#### 9. Dump
+
+This event cause to interrupt simulation and make a log dump.
+
+書式:
+~~~~
+{
+    "type" : "Dump" 
+    "atTime" : __Time__,
+    "format" : "GenerationFile",
+    "filename" : __FileName__
+}
+~~~~
+__Time__ ::= "hh:mm:ss"
+
+#### 10. Null
+
+An event to do nothing. All attributes are ignored. So, it can be used as an commented event.
+
+書式:
+~~~~
+{
+    "type" : "None",
+    ...
+}
+~~~~
+
+#### 11. Pause
+
+An event to pause the running simulation. This is effective only in Gui mode. In Cui mode, it will be ignored.
+
+書式:
+~~~~
+{
+    "type" : "Pause",
+    "atTime" : __Time__
+}
+~~~~
+__Time__ ::= "hh:mm:ss"
+
+## シミュレーションのシナリオ
+
+シナリオファイルの作成に当たって basic-sample でのシミュレーションのシナリオを定義してみます。
+
+1. シミュレーションを開始する。
+1. [エージェントの発生からゴールまでのシナリオ](#エージェントの発生からゴールまでのシナリオ)が進行する。
+1. WAIT_UNTIL によるエージェントの待機を 07:30:50 に解除する。
+
+このシナリオに従ってシナリオファイルを作成します。
+
+## JSON形式のシナリオファイル作成
+
+シナリオファイルには CSV 形式と JSON 形式がありますが、CSV 形式は扱い難く機能も制限されるため解説は省略します。  
+JSON 形式のジェネレーションファイルの書式は、配列の中に個々のイベント設定をオブジェクトで記述します。インデントや改行は任意です。
+~~~~
+[
+    __Event__,
+    __Event__,
+    ...
+]
+~~~~
+
+まずシミュレーション開始のイベントを記述します。  
+07:30 に最初のエージェントが発生するので、シミュレーションの開始も 07:30 にします。(もっと前に開始しても構いません)
+~~~
+    {
+        "type"      : "Initiate",
+        "atTime"    : "07:30:00"
+    }
+~~~
+
+[エージェントの発生からゴールまでのシナリオ](#エージェントの発生からゴールまでのシナリオ)は、主にジェネレーションファイルの担当です。
+
+次に、ジェネレーションファイルの WAIT_UNTIL 設定によるエージェントの待機を解除するためのイベントを記述します。  
+07:30:50 にリンク HALLWAY_1 にタグ RESUME を追加します。
+~~~~
+    {
+        "type"      : "AddTag",
+        "atTime"    : "07:30:50",
+        "placeTag"  : "HALLWAY_1",
+        "noticeTag" : "RESUME"
+    }
+~~~~
+
+以上の設定をまとめるとシナリオファイルの内容は次の様になります。
+~~~~
+[
+    {
+        "type"      : "Initiate",
+        "atTime"    : "07:30:00"
+    },
+    {
+        "type"      : "AddTag",
+        "atTime"    : "07:30:50",
+        "placeTag"  : "HALLWAY_1",
+        "noticeTag" : "RESUME"
+    }
+]
+~~~~
+この内容をテキストエディタで作成して "practice" ディレクトリに "test_scenario.json" というファイル名で保存してください。
+
 <br />
 <br />
 
 # プロパティファイルの作成
+
+## JSON 形式のプロパティファイルの書式
+
+~~~~
+{
+    "設定項目" : 設定値,
+            ・
+            ・
+            ・
+    "設定項目" : 設定値
+}
+~~~~
+
+## 設定項目
+
+プロパティファイルには以下の設定項目があります。
+
+- 設定必須項目
+    - map_file
+    - generation_file
+    - scenario_file
+- 基本的な設定
+    - fallback_file
+    - randseed
+    - mental_map_rules
+    - use_relative_path_from_prop
+- Ruby スクリプトに関する設定
+    - use_ruby
+    - ruby_load_path
+    - ruby_init_script
+    - ruby_simulation_wrapper_class
+- 災害データに関する設定
+    - pollution_file
+    - interpolation_interval
+    - pollution_type
+    - pollution_color_saturation
+    - pollution_color
+- ログに関する設定
+    - evacuated_agents_log_file
+    - node_order_of_evacuated_agents_log
+    - agent_movement_history_file
+    - agent_trail_log
+    - individual_pedestrians_log_dir
+    - create_log_dirs
+- GUI シミュレータに関する設定
+    - スクリーンショットに関する設定
+        - record_simulation_screen
+        - screenshot_dir
+        - clear_screenshot_dir
+        - screenshot_image_type
+    - シミュレーションの進行に関する設定
+        - simulation_window_open
+        - auto_simulation_start
+        - defer_factor
+        - exit_with_simulation_finished
+    - カメラワークの設定
+        - camera_file
+        - camera_2d_file
+    - 表示に関する設定
+        - link_appearance_file
+        - node_appearance_file
+        - polygon_appearance_file
+        - agent_appearance_file
+        - background_color
+        - vertical_scale
+        - agent_size
+        - zoom
+        - show_links_at_actual_width
+        - outline_color
+        - show_background_image
+        - color_depth_of_background_image
+        - coastline_file
+        - show_the_sea
+        - centering_by_node_average
+        - change_agent_color_depending_on_speed
+        - drawing_agent_by_triage_and_speed_order
+        - show_status
+        - show_logo
+    - 背景地図表示に関する設定
+        - zone
+        - gsi_tile_name
+        - gsi_tile_zoom
+        - show_background_map
+        - color_depth_of_background_map
+- マップエディタに関する設定
+    - rotation_angle
+    - rotation_angle_locking
+    - osm_conversion_file
 
 <br />
 <br />
