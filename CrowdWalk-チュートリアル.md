@@ -19,6 +19,8 @@
 - [ジェネレーションファイルの作成](#ジェネレーションファイルの作成)
 - [シナリオファイルの作成](#シナリオファイルの作成)
 - [プロパティファイルの作成](#プロパティファイルの作成)
+- [シミュレーションの実行](#シミュレーションの実行)
+- [ログの出力](#ログの出力)
 
 # CrowdWalkとは
 
@@ -1257,48 +1259,50 @@ JSON 形式のジェネレーションファイルの書式は、配列の中に
 
 プロパティファイルには以下の設定項目があります。
 
-- 設定必須項目
+- [設定必須項目](#設定必須項目)
     - map_file
     - generation_file
     - scenario_file
-- 基本的な設定
+- [基本的な設定](#基本的な設定)
     - fallback_file
     - randseed
+    - all_agent_speed_zero_break
+    - exit_count
     - mental_map_rules
     - use_relative_path_from_prop
-- Ruby スクリプトに関する設定
+- [Rubyスクリプトに関する設定](#Rubyスクリプトに関する設定)
     - use_ruby
     - ruby_load_path
     - ruby_init_script
     - ruby_simulation_wrapper_class
-- 災害データに関する設定
+- [災害データに関する設定](#災害データに関する設定)
     - pollution_file
     - interpolation_interval
     - pollution_type
     - pollution_color_saturation
     - pollution_color
-- ログに関する設定
+- [ログ出力に関する設定](#ログ出力に関する設定)
     - evacuated_agents_log_file
     - node_order_of_evacuated_agents_log
     - agent_movement_history_file
     - agent_trail_log
     - individual_pedestrians_log_dir
     - create_log_dirs
-- GUI シミュレータに関する設定
-    - スクリーンショットに関する設定
+- [GUIシミュレータに関する設定](#GUIシミュレータに関する設定)
+    - [スクリーンショットに関する設定](#スクリーンショットに関する設定)
         - record_simulation_screen
         - screenshot_dir
         - clear_screenshot_dir
         - screenshot_image_type
-    - シミュレーションの進行に関する設定
+    - [シミュレーションの進行に関する設定](#シミュレーションの進行に関する設定)
         - simulation_window_open
         - auto_simulation_start
         - defer_factor
         - exit_with_simulation_finished
-    - カメラワークの設定
+    - [カメラワークの設定](#カメラワークの設定)
         - camera_file
         - camera_2d_file
-    - 表示に関する設定
+    - [表示に関する設定](#表示に関する設定)
         - link_appearance_file
         - node_appearance_file
         - polygon_appearance_file
@@ -1318,23 +1322,720 @@ JSON 形式のジェネレーションファイルの書式は、配列の中に
         - drawing_agent_by_triage_and_speed_order
         - show_status
         - show_logo
-    - 背景地図表示に関する設定
+    - [背景地図表示に関する設定](#背景地図表示に関する設定)
         - zone
         - gsi_tile_name
         - gsi_tile_zoom
         - show_background_map
         - color_depth_of_background_map
-- マップエディタに関する設定
+- [マップエディタに関する設定](#マップエディタに関する設定)
     - rotation_angle
     - rotation_angle_locking
     - osm_conversion_file
+
+### 設定必須項目
+
+- #### map_file
+
+    マップファイルへのパス
+
+    設定値： 絶対パス | 相対パス  
+    　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。
+
+- #### generation_file
+
+    ジェネレーションファイルへのパス
+
+    設定値： 絶対パス | 相対パス  
+    　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。
+
+- #### scenario_file
+
+    シナリオファイルへのパス
+
+    設定値： 絶対パス | 相対パス  
+    　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。
+
+### 基本的な設定
+
+- #### fallback_file
+
+    Fallback ファイル(デフォルトセッティング値を記述した JSON ファイル) へのパス  
+    このファイルの内容はリソースデータ "fallbackParameters.json" の内容よりも優先される。
+
+    設定値： 絶対パス | 相対パス  
+    　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。  
+    デフォルト値： なし
+
+- #### randseed
+
+    乱数発生のシード
+
+    設定値： 整数値  
+    デフォルト値： なし(シード指定なし)
+
+- #### all_agent_speed_zero_break
+
+    全エージェントが停止したらシミュレーションを止めるかどうか。
+
+    設定値： true | false  
+    デフォルト値： true
+
+- #### exit_count
+
+    シミュレーションを終了するステップ値
+
+    設定値： 0 以上の整数  
+    デフォルト値： 0(自然に終了させる)
+
+- #### mental_map_rules
+
+    * 探索において、各リンクの主観的距離の変更ルールを記述。
+
+    設定値： ルールを表す JSON 形式の式。  
+    デフォルト値： null  
+    ルールの記述方法：PathChooser
+
+- #### use_relative_path_from_prop
+
+    各種ファイルの指定の相対パスが、このプロパティファイルの位置からの相対パスを使うかどうか。  
+    false に設定するとカレントディレクトリからの相対パスとなる。
+
+    設定値： true | false  
+    デフォルト値： true
+
+### Rubyスクリプトに関する設定
+
+- #### use_ruby
+
+    Ruby Engine を使うかどうか。
+
+    設定値： true | false  
+    デフォルト値： false
+
+- #### ruby_load_path
+
+    Ruby の標準の LOAD_PATH に追加するパス。  
+    複数のパスを追加する場合には、改行で区切る。
+
+    設定値： 改行区切りの path 文字列。  
+    デフォルト値： ""
+
+- #### ruby_init_script
+
+    Ruby Engine 初期化のスクリプト。  
+    一般に、"require 'file'" 等を指定するが、基本、ruby の式なら何でもOK。
+
+    設定値： ruby の script の文字列。  
+    デフォルト値： ""
+
+- #### ruby_simulation_wrapper_class
+
+    updateEveryTick() などのシミュレーション実行制御用のRubyクラス。  
+    CrowdWalkSimulator クラスを継承していることが望ましい。  
+    シミュレーションの初期化でインスタンスが作成され、EvacuationSimulatorのインスタンスが @body にセットされる。  
+    updateEveryTick() の先頭で preCycle(time) が、終わりに postCycle(time) が呼ばれる。  
+    空文字列もしくは null なら、インスタンスは生成しない。
+
+    設定値： ruby クラス名。  
+    デフォルト値： null
+
+### 災害データに関する設定
+
+- #### pollution_file
+
+    Obstructer file へのファイルパス
+
+    設定値： 絶対パス | 相対パス  
+    　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。  
+    デフォルト値： なし
+
+- #### interpolation_interval
+
+    Obstructer データを線形補間する間隔(秒数)  
+    Obstructer file が設定されている時に設定する。
+
+    設定値： 0       補間なし  
+    　　　　 1～n    この間隔で補間する  
+    デフォルト値： 0
+
+- #### pollution_type
+
+    Obstructer type の設定  
+    Obstructer file が設定されている時に設定する。
+
+    設定値： Flood | Pollution  
+    デフォルト値： Flood
+
+- #### pollution_color_saturation
+
+    Obstructer level別の色の彩度の設定(図1,2)  
+    Obstructer file が設定されている時に設定する  
+    濃 0.0←--------→100.0 薄
+
+    設定値： 0.0～100.0  
+    デフォルト値： 0.0
+
+- #### pollution_color
+
+    Obstructer地点の色の設定(図3)  
+    Obstructer file が設定されている時に設定する
+
+    設定値： none | hsv | red | blue | orange  
+    　　　　 none：   なし  
+    　　　　 hsv：    Obstructer levelごとに色を変える  
+    　　　　 red：    赤色  
+    　　　　 blue：   青色  
+    　　　　 orange： オレンジ色  
+    デフォルト値： orange
+
+### ログ出力に関する設定
+
+- #### evacuated_agents_log_file
+
+    ゴールノード別の脱出エージェント数をステップごとに記録するログ  
+    ログファイルのパス設定をするとログが出力される。
+
+    設定値： 絶対パス | 相対パス  
+    　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。  
+    デフォルト値： なし
+
+- #### node_order_of_evacuated_agents_log
+
+    evacuated_agents_log の出力カラムの並び順
+
+    設定値： ゴールノードを示すタグをカンマで区切って並べる。  
+    　　　　 ゴールノードがすべて揃っている必要はない  
+    デフォルト値： なし
+
+- #### agent_movement_history_file
+
+    ゴールまでたどり着いた各エージェントの発生時刻、到着時刻、移動時間のログ。  
+    ログファイルのパス設定をするとログが出力される。
+
+    設定値： 絶対パス | 相対パス  
+    　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。  
+    デフォルト値： なし
+    ログの記述内容：AgentHandler.agentMovementHistoryLoggerFormatter
+
+- #### agent_trail_log
+
+    ゴールまでたどり着いたエージェントのゴールした時点でのJSON形式のログ。
+
+    ログの記述内容：AgentHandler.agentTrailLogFormatter  
+    設定値：AgentHandler.setupAgentTrailLogger()  
+    デフォルト値： なし
+
+- #### individual_pedestrians_log_dir
+
+    個別のエージェントに対するログデータを保管する場所の指定  
+    ディレクトリを指定した時のみログを収集する。
+
+    設定値： ディレクトリへの絶対パス | 相対パス  
+    デフォルト値： なし  
+    ログの記述内容：AgentHandler.individualPedestriansLoggerFormatter
+
+- #### create_log_dirs
+
+    ログおよびスクリーンショットのディレクトリがなかった時、自動生成するかどうか。
+
+    設定値： true | false  
+    デフォルト値： false
+
+### GUIシミュレータに関する設定
+
+- ### スクリーンショットに関する設定
+
+    - #### record_simulation_screen
+
+        シミュレーション画面のスクリーンショットを記録する  
+        ※clear_screenshot_dir が true ではなく、かつ出力先ディレクトリに画像ファイルが存在する場合はエラー終了する。  
+        ※この設定をtrueにすると、シミュレーションが遅くなる。
+
+        設定値： true | false  
+        デフォルト値： false
+
+    - #### screenshot_dir
+
+        シミュレーション画面のスクリーンショットを保存するディレクトリ
+
+        設定値： ディレクトリへの絶対パス | 相対パス  
+        デフォルト値： screenshots
+
+    - #### clear_screenshot_dir
+
+        スクリーンショットディレクトリに存在する画像ファイル(.bmp|.gif|.jpg|.png)をすべて削除する。  
+        ※有効にするためには screenshot_dir の設定が必要
+
+        設定値： true | false  
+        デフォルト値： false
+
+    - #### screenshot_image_type
+
+        スクリーンショットの画像ファイル形式
+
+        設定値： bmp | gif | jpg | png  
+        デフォルト値： png
+
+- ### シミュレーションの進行に関する設定
+
+    - #### simulation_window_open
+
+        CrowdWalk をオプションなしで起動した時に、マップエディタの起動とともにシミュレーションウィンドウも開く
+
+        設定値： true | false  
+        デフォルト値： false
+
+    - #### auto_simulation_start
+
+        起動とともにシミュレーションを開始する
+
+        設定値： true | false  
+        デフォルト値： false
+
+    - #### defer_factor
+
+        1ステップごとの待ち時間(ミリ秒単位)  
+        この設定値を小さくするとシミュレーションは早く進み、大きくするとシミュレーションは遅く進む。  
+        早 0←--------→299 遅
+
+        設定値： 0～299  
+        デフォルト値： 0
+
+    - #### exit_with_simulation_finished
+
+        シミュレーションの終了とともにプログラムを終了する
+
+        設定値： true | false  
+        デフォルト値： false
+
+- ### カメラワークの設定
+
+    - #### camera_file
+
+        3D シミュレーション画面のカメラワーク設定ファイルへのパス  
+        3D シミュレーションウィンドウのオープン時に読み込んで Replay チェックボックスを ON にする。
+
+        設定値： 絶対パス | 相対パス  
+        　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。
+        デフォルト値： なし
+
+    - #### camera_2d_file
+
+        2D シミュレーション画面のカメラワーク設定ファイルへのパス  
+        2D シミュレーションウィンドウのオープン時に読み込んで Replay チェックボックスを ON にする。
+
+        設定値： 絶対パス | 相対パス  
+        　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。
+        デフォルト値： なし
+
+- ### 表示に関する設定
+
+    - #### link_appearance_file
+
+        リンクの表示設定ファイルへのパス  
+
+        設定値： 絶対パス | 相対パス  
+        　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。  
+        デフォルト値： なし
+
+    - #### node_appearance_file
+
+        ノードの表示設定ファイルへのパス  
+
+        設定値： 絶対パス | 相対パス  
+        　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。  
+        デフォルト値： なし
+
+    - #### polygon_appearance_file
+
+        ポリゴンの表示設定ファイルへのパス  
+        [ポリゴンデータの作り方](https://github.com/crest-cassia/CrowdWalk/wiki/%E3%83%9D%E3%83%AA%E3%82%B4%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E3%82%8A%E6%96%B9)参照。
+
+        設定値： 絶対パス | 相対パス  
+        　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。  
+        デフォルト値： なし
+
+    - #### agent_appearance_file
+
+        エージェントの表示設定ファイルへのパス  
+        [Agent appearance の設定方法](https://github.com/crest-cassia/CrowdWalk/wiki/Agent-appearance-%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95)参照。
+
+        設定値： 絶対パス | 相対パス  
+        　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。  
+        デフォルト値： なし
+
+    - #### background_color
+
+        3D シミュレーション画面の背景色
+
+        設定値： 標準のHTML色名 | 16進RGB値("#ffffff")  
+        デフォルト値： white
+
+    - #### vertical_scale
+
+        3D シミュレーション画面のマップに対する垂直方向のスケールの大きさ
+
+        設定値： 0.1～10.0  
+        デフォルト値： 1.0
+
+    - #### agent_size
+
+        エージェントの表示サイズ(直径)  
+        2D シミュレーション画面： ドット単位  
+        3D シミュレーション画面： m 単位
+
+        設定値： 0.1～9.9  
+        デフォルト値： 1.0
+
+    - #### zoom
+
+        シミュレーション画面全体の表示倍率  
+
+        設定値： 0.0～9.9  
+        デフォルト値： 1.0
+
+    - #### show_links_at_actual_width
+
+        3D シミュレーション画面で道幅を持つリンクを表示する。
+
+        設定値： true | false  
+        デフォルト値： false
+
+    - #### outline_color
+
+        3D シミュレーション画面で Obstructer 領域を確認するための色
+
+        設定値： 標準のHTML色名 | 16進RGB値("#ffffff")  
+        デフォルト値： lime
+
+    - #### show_background_image
+
+        2D シミュレーション画面で背景画像を表示する。
+
+        設定値： true | false  
+        デフォルト値： false
+
+    - #### color_depth_of_background_image
+
+        背景画像の色の濃さ
+
+        設定値： 0.1 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | 1.0  
+        デフォルト値： 1.0
+
+    - #### coastline_file
+
+        海岸線データファイル(GeoJSON形式)のパス名  
+        複数の海岸線データが必要な場合(マップが2県にまたがる等)にはファイルのパス名をカンマ(,)で区切って並べる。
+
+        設定値： 絶対パス | 相対パス  
+        　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。  
+        デフォルト値： なし
+
+    - #### show_the_sea
+
+        シミュレータ起動時の海面表示の ON/OFF
+
+        設定値： true | false  
+        デフォルト値： false
+
+    - #### centering_by_node_average
+
+        3D シミュレーション画面のマップの中心点を従来の方法(全ノード位置の平均)で算出する。  
+        デフォルトはマップ全体に外接する矩形の中心点。
+
+        設定値： true | false  
+        デフォルト値： false
+
+    - #### change_agent_color_depending_on_speed
+
+        エージェントの移動速度によってエージェントの色を変化させる(図8,9)
+
+        設定値： true | false  
+        デフォルト値： true
+
+    - #### drawing_agent_by_triage_and_speed_order
+
+        エージェントをトリアージレベルと移動速度でソートして表示する。  
+        エージェントが重なっている時には、より重症な(Greenの場合は速度が遅い)エージェントが表示される様になる。
+
+        設定値： true | false  
+        デフォルト値： true
+
+    - #### show_status
+
+        シミュレーション画面上にステータスラインを表示する。  
+        通常のシミュレーション画面にはステータスラインは常に表示されているが、この設定を有効にするとスクリーンショットにもステータスラインが表示される(図10,11)。
+
+        設定値： none | top | bottom  
+        　　　　 none：  表示しない  
+        　　　　 top：   上側に表示する  
+        　　　　 bottom：下側に表示する  
+        デフォルト値： none
+
+    - #### show_logo
+
+        シミュレーション画面に AIST ロゴを表示する(図12)
+
+        設定値： true | false  
+        デフォルト値： false
+
+- ### 背景地図表示に関する設定
+
+    - #### zone
+
+        マップデータの平面直角座標系の系番号
+
+        国土地理院の地理院タイルを用いた背景地図表示を有効にする。  
+        マップファイルのルート <Group> タグに zone 属性があれば省略可能。  
+        マップ範囲の地理院タイルを読み込むために、初回のみ国土地理院の Web サイトへのアクセスが発生する。(読み込んだ画像は CrowdWalk/crowdwalk/cache ディレクトリにキャッシュされる)
+
+        設定値： 1～19  
+        デフォルト値： なし
+
+    - #### gsi_tile_name
+
+        地理院タイルのタイル名(データID)
+
+        背景地図の表示に使用する地理院タイルを指定する。  
+        標準地図/淡色地図/English/数値地図25000（土地条件）/白地図/色別標高図/写真が選択可能。  
+        [≪地理院タイル一覧≫](https://maps.gsi.go.jp/development/ichiran.html)参照。
+
+        設定値： std | pale | english | lcm25k_2012 | blank | relief | ort  
+        デフォルト値： pale
+
+    - #### gsi_tile_zoom
+
+        地理院タイルのズームレベル
+
+        背景地図の表示に使用する地理院タイルのズームレベルを指定する。  
+        [≪地理院タイル仕様≫](https://maps.gsi.go.jp/development/siyou.html)参照。
+
+        設定値： 5～18(タイル名により有効範囲が異なる)  
+        デフォルト値： 14
+
+    - #### show_background_map
+
+        シミュレーション画面に背景地図を表示する。
+
+        設定値： true | false  
+        デフォルト値： false
+
+    - #### color_depth_of_background_map
+
+        背景地図の色の濃さ
+
+        設定値： 0.1 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | 1.0  
+        デフォルト値： 1.0
+
+### マップエディタに関する設定
+
+- #### rotation_angle
+
+    マップエディタで表示されるマップの回転角度の初期値
+
+    設定値： -180.0～180.0  
+    デフォルト値： 0.0
+
+- #### rotation_angle_locking
+
+    マップエディタで表示されるマップの回転角度をロックする
+
+    設定値： true | false  
+    デフォルト値： false
+
+- #### osm_conversion_file
+
+    マップエディタで OpenStreetMap データを読み込む際に使用する設定ファイルのパス名
+
+    設定値： 絶対パス | 相対パス  
+    　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。  
+    デフォルト値： なし
+
+## プロパティファイルの設定内容の洗い出し
+
+プロパティファイルの作成に当たって basic-sample でのプロパティファイルの設定内容を洗い出してみます。
+
+- マップファイルは "test_model.xml" を使用する。
+- ジェネレーションファイルは "test_generation.csv" または "test_generation.v2.json" を使用する。
+- シナリオファイルは "test_scenario.json" を使用する。
+
+その他に、以下の設定も加えます。
+- 出口ノードの表示サイズを 50cm にする。  
+    デフォルトサイズの 1.5m では大きすぎるためです。(3D シミュレータでの表示が前提)
+- 乱数のシードを決める。  
+    これを設定しないとシミュレーションの再現性が無くなってしまいます。何でもよいので 2525 とします。
+- 全エージェントが停止してもシミュレーションを止めない様に設定する。  
+    出口の手前でつかえたエージェントの速度が一時的にすべて 0 になる事があるため、そこでシミュレーションが終了してしまわない様にするためです。
+- エージェントの表示サイズを 40cm にする。  
+    デフォルトサイズの 1.0m では大きすぎるためです。(3D シミュレータでの表示が前提)
+
+この内容に従ってプロパティファイルを作成します。
+
+## JSON 形式のプロパティファイル作成
+
+プロパティファイルには JSON 形式と XML 形式がありますが、XML 形式は既に使われていないため解説は省略します。  
+JSON 形式の書式はただ一つのオブジェクトです。インデントや改行、コロン(:)前後の空白は任意です。  
+最後の設定値の後ろにはカンマ(,)が付かない様に注意してください。
+~~~~
+{
+    "設定項目" : 設定値,
+            ・
+            ・
+            ・
+    "設定項目" : 設定値
+}
+~~~~
+
+マップファイルの設定は `"map_file": "test_model.xml"` となります。
+
+ジェネレーションファイルの設定は `"generation_file": "test_generation.csv"` となります。
+
+シナリオファイルの設定は `"scenario_file": "test_scenario.json"` となります。
+
+ノードの表示サイズを変更する場合はノードの表示設定ファイルで設定をおこないますが、その方法についての解説は省略します。  
+プロパティファイルではノードの表示設定ファイルのパスを設定する必要があるので `"node_appearance_file": "node_appearance.json"` とします。
+
+乱数のシードの設定は `"randseed": 2525` となります。
+
+エージェントが停止してもシミュレーションを止めない設定は `"all_agent_speed_zero_break": false` となります。
+
+エージェントの表示サイズを 40cm にする設定は `"agent_size": 0.4` となります。
+
+以上の設定をまとめるとプロパティファイルの内容は次の様になります。
+~~~
+{
+    "map_file": "test_model.xml",
+    "generation_file": "test_generation.csv",
+    "scenario_file": "test_scenario.json",
+    "node_appearance_file": "node_appearance.json",
+    "randseed": 2525,
+    "all_agent_speed_zero_break": false,
+    "agent_size": 0.4
+}
+~~~
+この内容をテキストエディタで作成して "practice" ディレクトリに "properties.json" というファイル名で保存してください。  
+またノードの表示設定ファイル "node_appearance.json" を basic-sample ディレクトリからコピーするため、コマンドラインで次のコマンドを実行してください。
+~~~
+cp sample/basic-sample/node_appearance.json practice
+~~~
 
 <br />
 <br />
 
 # シミュレーションの実行
 
+コマンドラインで次のコマンドを実行してください。
+~~~
+sh quickstart.sh practice/properties.json -g
+~~~
+
+その他の起動方法についてはヘルプを確認してください。
+~~~
+sh quickstart.sh -h
+~~~
+
 <br />
 <br />
 
-# ログ出力
+# ログの出力
+
+各ログの出力方法については[ログ出力に関する設定](#ログ出力に関する設定)を参照してください。
+
+## agent movement history
+
+ゴールまでたどり着いた各エージェントの発生時刻、到着時刻、移動時間のログ。
+
+~~~
+agentMovementHistoryLogger の CSV フォーマットは以下の通り。
+各行のカラムの順：
+    "GenerationFileの情報"
+    "エージェントID"
+    "発生時刻1"
+    "発生時刻2"
+    "到着時刻1"
+    "到着時刻2"
+    "移動時間1"
+    "移動時間2"
+~~~
+
+## agent trail
+
+ゴールまでたどり着いたエージェントのゴールした時点でのJSON形式のログ。
+
+~~~
+agentTrailLogger の JSON フォーマット。
+
+ { "agentId": _AgentID_,
+   "generatedBy": _RuleName_,
+   "generatedAbsTime": _TimeStr_,
+   "generatedRelTime": _TimeInSec_,
+   "evacuatedAbsTime": _TimeStr_,
+   "evacuatedRelTime": _TimeInSec_,
+   "travelTime": _TimeInSec_,
+   "tags": [ _tag_, _tag_, ... ],
+   "trail": [ {"placeId": _PlaceID_, "time": _TimeInSec_} * ]
+ }
+ 
+
+指定の方法は、properties file において、
+
+  "agent_trail_log" :
+    {
+      "file":",Log/agentTrail.log",
+      "members": ["agentId", "evacuatedRelTime"]
+    },
+ 
+
+という形で指定する。  
+これ以外に、CrowdWalkWrapper クラスにおいて、新規の項目を追加できる。
+~~~
+
+## individual pedestrians
+
+ステップ毎の各エージェントの状態を個別に記録するログ。
+
+~~~
+individualPedestriansLogger のCSVフォーマットは以下の通り。
+
+各行のカラムの順：
+    "pedestrianID"
+    "current_position_in_model_x"
+    "current_position_in_model_y"
+    "current_position_in_model_z"
+    "current_position_for_drawing_x"
+    "current_position_for_drawing_y"
+    "current_position_for_drawing_z"
+    "current_acceleration"
+    "current_velocity"
+    "current_linkID"
+    "current_nodeID_of_forward_movement"
+    "current_nodeID_of_backward_movement"
+    "current_distance_from_node_of_forward_movement"
+    "current_moving_direction"
+    "generated_time"
+    "current_traveling_period"
+    "current_exposure"
+    "amount_exposure"
+    "current_status_by_exposure"
+    "next_assigned_passage_node"
+※ 以下のものはデフォルトでは出力されない。（以下の方法で指定すれば出力）
+    "waiting"
+    "in_search_target_link"
+    "current_time"
+
+標準の出力カラムはリソースデータ "fallbackParameters.json" の agentHandler/logColumnsOfIndividualPedestrians で定義されている。  
+プロパティファイルに指定する Fallback file で再定義する事により出力カラムが変更できる。
+~~~
+
+## evacuated agents
+
+ステップ毎の脱出エージェント数をゴール別に記録するログ。
+
+~~~
+ゴールノードごとの脱出したエージェント数を各時刻毎に出力する。  
+CSV の時のフォーマットは、
+
+    先頭行：各目的地の名前（タグ）のリスト
+    2行目以降：最初のサイクルより、各時刻毎の出口の人数を、各欄に出力。
+~~~
