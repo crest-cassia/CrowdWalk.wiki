@@ -32,7 +32,9 @@
     - [JSON形式のプロパティファイル作成](#ＪＳＯＮ形式のプロパティファイル作成)
 - [シミュレーションの実行](#シミュレーションの実行)
     - [ログレベル](#ログレベル)
-- [ログの出力](#ログの出力)
+- [ログ出力](#ログ出力)
+    - [ログの種類と出力フォーマット](#ログの種類と出力フォーマット)
+    - [ログを出力する](#ログを出力する)
 
 # ＣｒｏｗｄＷａｌｋとは
 
@@ -85,7 +87,7 @@
 三次元上の任意の視点で進行状況を表示しながらシミュレーションを実行します。
 ![3d_simulator](https://user-images.githubusercontent.com/6541505/42435555-e727083a-8391-11e8-8133-3bfc2e72f312.png)
 
-### ログ出力
+### ログの出力
 
 シミュレーションの過程や結果をログファイルに出力します。
 
@@ -1530,7 +1532,7 @@ JSON 形式のジェネレーションファイルの書式は、配列の中に
 
     設定値： 絶対パス | 相対パス  
     　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。  
-    デフォルト値： なし
+    デフォルト値： なし  
     ログの記述内容：AgentHandler.agentMovementHistoryLoggerFormatter
 
 - #### agent_trail_log
@@ -1958,7 +1960,8 @@ sh quickstart.sh practice/properties.json -g
 
 ## ログレベル
 
-シミュレーションの実行中に情報や警告のメッセージ表示でコンソールが溢れてしまう場合には、ログレベルを指定する事により表示を抑制する事が出来ます。(ここで言う「ログ」はシミュレーションの進捗情報や警告・エラー表示の事で、ログ出力とは別の物です)  
+シミュレーションの実行中に情報や警告のメッセージ表示でコンソールが溢れてしまう場合には、ログレベルを指定する事により表示を抑制する事が出来ます。(ここで言う「ログ」はシミュレーションの進捗情報や警告・エラー表示の事で、ログ出力とは別の物です)
+
 ログレベルには内容の重要度(深刻度)が高くなる順に、
 - Trace
 - Debug
@@ -1980,11 +1983,13 @@ sh quickstart.sh practice/properties.json -g -lError
 <br />
 <br />
 
-# ログの出力
+# ログ出力
 
-各ログの出力方法については[ログ出力に関する設定](#ログ出力に関する設定)を参照してください。
+basic-sample では使用していませんがシミュレーションでは通常、ログ出力をおこないます。
 
-## agent movement history
+## ログの種類と出力フォーマット
+
+### 1. agent movement history
 
 ゴールまでたどり着いた各エージェントの発生時刻、到着時刻、移動時間のログ。
 
@@ -2001,7 +2006,7 @@ agentMovementHistoryLogger の CSV フォーマットは以下の通り。
     "移動時間2"
 ~~~
 
-## agent trail
+### 2. agent trail
 
 ゴールまでたどり着いたエージェントのゴールした時点でのJSON形式のログ。
 
@@ -2019,7 +2024,6 @@ agentTrailLogger の JSON フォーマット。
    "trail": [ {"placeId": _PlaceID_, "time": _TimeInSec_} * ]
  }
  
-
 指定の方法は、properties file において、
 
   "agent_trail_log" :
@@ -2028,14 +2032,13 @@ agentTrailLogger の JSON フォーマット。
       "members": ["agentId", "evacuatedRelTime"]
     },
  
-
 という形で指定する。  
 これ以外に、CrowdWalkWrapper クラスにおいて、新規の項目を追加できる。
 ~~~
 
-## individual pedestrians
+### 3. individual pedestrians
 
-ステップ毎の各エージェントの状態を個別に記録するログ。
+ステップ毎の各エージェントの状態を個別に記録するログ。ログファイルのサイズが巨大になる傾向がある。(GB over)
 
 ~~~
 individualPedestriansLogger のCSVフォーマットは以下の通り。
@@ -2070,7 +2073,7 @@ individualPedestriansLogger のCSVフォーマットは以下の通り。
 プロパティファイルに指定する Fallback file で再定義する事により出力カラムが変更できる。
 ~~~
 
-## evacuated agents
+### 4. evacuated agents
 
 ステップ毎の脱出エージェント数をゴール別に記録するログ。
 
@@ -2081,3 +2084,47 @@ CSV の時のフォーマットは、
     先頭行：各目的地の名前（タグ）のリスト
     2行目以降：最初のサイクルより、各時刻毎の出口の人数を、各欄に出力。
 ~~~
+
+## ログを出力する
+
+実際に agent movement history ログを出力してみます。  
+プロパティファイルに次の設定を挿入してください。(カンマの整合性に気を付けてください)
+~~~
+    "agent_movement_history_file": "log/agent_movement_history.csv",
+~~~
+また、ジェネレーションファイルは以下の様に CSV 形式を使う様に設定してください。agent movement history ログの場合はログファイルの読みやすさに影響してきます。
+~~~
+    "generation_file": "test_generation.csv",
+~~~
+以上の設定を加えたらシミュレーションを実行してください。経過を見る必要はないので CUI モードでよいでしょう。
+~~~
+sh quickstart.sh practice/properties.json -c
+~~~
+シミュレーションが終了したらログファイルが出力されている事を確認します。  
+"practice" ディレクトリの中に "log" ディレクトリが作成され、その中に "agent_movement_history.csv" ファイルが出来ているはずです。  
+"agent_movement_history.csv" ファイルをエディタで開いて中を確認してください。次の様に表示されるはずです。
+~~~
+GenerationFileの情報,エージェントID,発生時刻1,発生時刻2,到着時刻1,到着時刻2,移動時間1,移動時間2
+ROOM3 07:30 1 5 EXIT,ag00014,07:30:00,0,07:30:08,8,00:00:08,8
+ROOM3 07:30 1 5 EXIT,ag00010,07:30:00,0,07:30:10,10,00:00:10,10
+ROOM3 07:30 1 5 EXIT,ag00012,07:30:00,0,07:30:12,12,00:00:12,12
+ROOM3 07:30 1 5 EXIT,ag00013,07:30:00,0,07:30:14,14,00:00:14,14
+ROOM3 07:30 1 5 EXIT,ag00011,07:30:00,0,07:30:15,15,00:00:15,15
+ROOM2 07:30 1 5 EXIT WAIT_FOR(HALLWAY_2 PACK 30),ag00006,07:30:00,0,07:30:38,38,00:00:38,38
+ROOM2 07:30 1 5 EXIT WAIT_FOR(HALLWAY_2 PACK 30),ag00009,07:30:00,0,07:30:41,41,00:00:41,41
+ROOM2 07:30 1 5 EXIT WAIT_FOR(HALLWAY_2 PACK 30),ag00005,07:30:00,0,07:30:43,43,00:00:43,43
+ROOM2 07:30 1 5 EXIT WAIT_FOR(HALLWAY_2 PACK 30),ag00007,07:30:00,0,07:30:45,45,00:00:45,45
+ROOM2 07:30 1 5 EXIT WAIT_FOR(HALLWAY_2 PACK 30),ag00008,07:30:00,0,07:30:47,47,00:00:47,47
+ROOM1 07:30 1 5 EXIT WAIT_UNTIL(HALLWAY_1 SCATTER RESUME),ag00001,07:30:00,0,07:31:02,62,00:01:02,62
+ROOM1 07:30 1 5 EXIT WAIT_UNTIL(HALLWAY_1 SCATTER RESUME),ag00003,07:30:00,0,07:31:02,62,00:01:02,62
+ROOM1 07:30 1 5 EXIT WAIT_UNTIL(HALLWAY_1 SCATTER RESUME),ag00002,07:30:00,0,07:31:03,63,00:01:03,63
+ROOM1 07:30 1 5 EXIT WAIT_UNTIL(HALLWAY_1 SCATTER RESUME),ag00004,07:30:00,0,07:31:05,65,00:01:05,65
+ROOM1 07:30 1 5 EXIT WAIT_UNTIL(HALLWAY_1 SCATTER RESUME),ag00000,07:30:00,0,07:31:06,66,00:01:06,66
+~~~
+
+"agent_movement_history.csv" ファイルを ~/CrowdWalk/crowdwalk/log ディレクトリに出力したい場合は設定を次の様に変えてください。
+~~~
+    "agent_movement_history_file": "../log/agent_movement_history.csv",
+~~~
+
+その他のログの出力方法については[ログ出力に関する設定](#ログ出力に関する設定)を参照してください。
