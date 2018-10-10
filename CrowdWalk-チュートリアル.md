@@ -1465,7 +1465,7 @@ JSON 形式のジェネレーションファイルの書式は、配列の中に
 
 - #### pollution_file
 
-    Obstructer file へのファイルパス
+    Obstructer ファイル(ポリューションファイル)へのパス
 
     設定値： 絶対パス | 相対パス  
     　　　　 相対パスの基準ディレクトリは use_relative_path_from_prop の設定による。  
@@ -1473,41 +1473,37 @@ JSON 形式のジェネレーションファイルの書式は、配列の中に
 
 - #### interpolation_interval
 
-    Obstructer データを線形補間する間隔(秒数)  
-    Obstructer file が設定されている時に設定する。
+    Obstructer データを時間ごとに線形補間する間隔(秒数)
 
-    設定値： 0       補間なし  
-    　　　　 1～n    この間隔で補間する  
+    設定値： 0&emsp;&emsp;補間なし  
+    　　　　 1 ～&emsp;この間隔で補間する  
     デフォルト値： 0
 
 - #### pollution_type
 
-    Obstructer type の設定  
-    Obstructer file が設定されている時に設定する。
+    Obstructer type の設定
 
-    設定値： Flood | Pollution  
+    設定値： Flood&emsp;&emsp;浸水によるエージェントへの影響  
+    　　　　 Pollution&emsp;ガスによるエージェントへの影響  
     デフォルト値： Flood
 
 - #### pollution_color_saturation
 
-    Obstructer level別の色の彩度の設定(図1,2)  
-    Obstructer file が設定されている時に設定する  
-    濃 0.0←--------→100.0 薄
+    彩度100%に相当する Obstructer データの値  
+    pollution_color が blue で pollution_color_saturation が 5.0 ならば、Obstructer データが 5.0(水位 5m)以上は完全な青で表示される。
 
-    設定値： 0.0～100.0  
+    設定値： 0.0 ～  
     デフォルト値： 0.0
 
 - #### pollution_color
 
-    Obstructer地点の色の設定(図3)  
-    Obstructer file が設定されている時に設定する
+    Obstructer の表示色  
+    Obstructer データの値が大きいほど濃い色で表示される。
 
-    設定値： none | hsv | red | blue | orange  
-    　　　　 none：   なし  
-    　　　　 hsv：    Obstructer levelごとに色を変える  
-    　　　　 red：    赤色  
-    　　　　 blue：   青色  
-    　　　　 orange： オレンジ色  
+    設定値： hsv&emsp;&emsp;色相の変化  
+    　　　　 red&emsp;&emsp;赤  
+    　　　　 blue&emsp;&emsp;青  
+    　　　　 orange&emsp;オレンジ色  
     デフォルト値： orange
 
 ### ログ出力に関する設定
