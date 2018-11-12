@@ -11,11 +11,25 @@ Issues に書き込むためにはアカウントが必要となります。
 コントロールパネル > システム > システムの詳細設定 > 詳細設定 > 環境変数 のユーザー環境変数に新規で HOME 変数を作成し、値に C:\home\ユーザー名 をセットする。
 
 注意: Cygwin も使用する場合には、何らかの工夫をしないと Cygwin が環境変数 HOME のディレクトリから起動してしまう。
-### 4. Java のインストール
-Oracle のサイト(<http://www.oracle.com/technetwork/index.html> の下の方にある "Download Java for Developers" をクリック)から実行環境に合った Java SE の JDK 9 をダウンロードしてインストールする。
-### 5. ユーザー環境変数 JAVA_HOME に JDK のパスを設定
-例) C:\Program Files\Java\jdk-9.0.4
-### 6. Gradle のインストール
+### 4. JDK(Java Development Kit) のインストール
+特に理由がなければ Oracle JDK 8 が推奨される。(2020年12月まで無償アップデートが継続されるため)  
+Oracle JDK 11 以降は有償となるためインストールしないこと。  
+OpenJDK は **64bit 版のみ**提供される。
+#### 4.1. Oracle JDK 8 をインストールする場合
+- Oracle の [Java SE Downloads](https://www.oracle.com/technetwork/java/javase/downloads/index.html) ページを表示する。
+- Java SE 8uXXX の JDK DOWNLOAD をクリックする。
+- Java SE Development Kit 8 Downloads ページが表示されたら Accept License Agreement をクリックする。
+- OS が 32bit 版ならば Windows x86、64bit 版ならば Windows x64 の最新の Java SE Development Kit をダウンロードして実行する。
+- ユーザー環境変数 JAVA_HOME を新規作成し、JDK のパス(例: C:\Program Files\Java\jdk1.8.0_192)をセットする。
+#### 4.2. OpenJDK 11(2018年11月現在の最新バージョン) をインストールする場合
+※JDK 10 以前からアップデートする場合は JDK および **JRE** をアンインストールしておくこと。(JRE が残っていると CrowdWalk の起動に失敗する)
+- [OpenJDK](http://openjdk.java.net/) ページを表示する。
+- **Download** and install the open-source JDK ... の文中の **jdk.java.net/11** をクリックする。
+- **JDK 11.0.X General-Availability Release** ページが表示されたら **Windows / x64** の zip ファイルをダウンロードする。
+- ダウンロードした zip ファイルを C ドライブのルートディレクトリに展開する。
+- 展開した JDK の bin ディレクトリのパス(例: C:\jdk-11.0.1\bin)をユーザー環境変数 Path に追加する。
+- ユーザー環境変数 JAVA_HOME を新規作成し、JDK のパス(例: C:\jdk-11.0.1)をセットする。
+### 5. Gradle のインストール
 Gradle のダウンロードページ(<https://gradle.org/releases>) から Release 最新版のバイナリ ZIP をダウンロードする。  
 ホームディレクトリにダウンロードした ZIP を展開する。(後からでも可能)  
 Git for Windows のインストール後に展開する場合は、ダウンロードした ZIP ファイルをホームディレクトリに置いて、  
@@ -23,7 +37,7 @@ Git for Windows のインストール後に展開する場合は、ダウンロ�
 unzip ファイル名
 ```
 を実行する。
-### 7. .bashrc の作成
+### 6. .bashrc の作成
 以下の内容の ".bashrc" ファイルをホームディレクトリに作成する。
 "gradle-3.5" の部分はインストールした Gradle のバージョンによって異なる。
 ```
@@ -33,7 +47,7 @@ export JAVA_OPTS='-Dgroovy.source.encoding=UTF-8 -Dfile.encoding=UTF-8'
 alias javac='javac -J-Dfile.encoding=UTF-8'
 export PATH=$PATH:~/gradle-3.5/bin
 ```
-### 8. Git for Windows のインストール
+### 7. Git for Windows のインストール
 Git for Windows のサイト(<https://git-for-windows.github.io/>)から最新版をダウンロードし、「私家版 Git For Windowsのインストール手順(<https://opcdiary.net/?page_id=27065>)」等を参考にしてインストールする。  
 途中のチェックボックスでは以下を選択する。
 ```
@@ -46,11 +60,11 @@ Git for Windows のサイト(<https://git-for-windows.github.io/>)から最新�
     Configuring the terminal emulator to use with Git Bash
         -> Use MinTTY
 ```
-### 9. Git Bash の起動
+### 8. Git Bash の起動
 スタートメニュー > Git > Git Bash で起動する。
 
 注意: タスクバーに Git Bash のアイコンを固定する事はできない。(固定したアイコンをクリックしてもホームディレクトリから起動しない)
-### 10. Git Bash の環境設定
+### 9. Git Bash の環境設定
 Git Bash ウィンドウの左上アイコンをクリックして Options... で設定ダイアログを開く。
 ```
 Text and Font properties
@@ -63,7 +77,7 @@ Window properties
     Default size -> [Current size] をクリックする。
 [Save] をクリックする。
 ```
-### 11. Java と Gradle の動作確認
+### 10. Java と Gradle の動作確認
 コマンドラインで
 ```
 java -version
@@ -75,13 +89,13 @@ java -version
 gradle -v
 ```
 を実行して Gradle のバージョン情報が表示されることを確認する。
-### 12. GitHub から CrowdWalk のダウンロード
+### 11. GitHub から CrowdWalk のダウンロード
 コマンドラインで
 ```
 git clone https://github.com/crest-cassia/CrowdWalk.git
 ```
 を実行して GitHub から CrowdWalk をダウンロードする。
-### 13. CrowdWalk のビルド
+### 12. CrowdWalk のビルド
 コマンドラインで
 ```
 cd ~/CrowdWalk/crowdwalk
@@ -94,13 +108,13 @@ gradle
 ```
 を実行して CrowdWalk をビルドする。  
 問題がなければ BUILD SUCCESSFUL と表示される。
-### 14. スクリーンショット保存用ディレクトリの作成
+### 13. スクリーンショット保存用ディレクトリの作成
 コマンドラインで
 ```
 mkdir screenshots
 ```
 を実行する。
-### 15. CrowdWalk の実行
+### 14. CrowdWalk の実行
 Git Bash 起動直後ならばコマンドラインで
 ```
 cd ~/CrowdWalk/crowdwalk
@@ -133,7 +147,7 @@ sh quickstart.sh <プロパティファイルへのパス> -g2
 ```
 sh quickstart.sh <プロパティファイルへのパス> -g
 ```
-### 16. CrowdWalk の最新版へのアップデート
+### 15. CrowdWalk の最新版へのアップデート
 コマンドラインで
 ```
 cd ~/CrowdWalk/crowdwalk
