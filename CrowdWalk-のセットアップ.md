@@ -55,7 +55,7 @@ Git for Windows のサイト(<https://git-for-windows.github.io/>)から最新�
         -> Use Git from Git Bash only
     Choosing HTTPS transport backend
         -> Use the OpenSSL library
-    Configuring the ending conversions
+    Configuring the line ending conversions
         -> Checkout as-is, commit as-is
     Configuring the terminal emulator to use with Git Bash
         -> Use MinTTY
