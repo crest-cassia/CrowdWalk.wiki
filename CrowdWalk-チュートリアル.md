@@ -1291,6 +1291,7 @@ JSON 形式のジェネレーションファイルの書式は、配列の中に
     - exit_count
     - mental_map_rules
     - use_relative_path_from_prop
+    - disable_no_hint_for_goal_log
 - [Rubyスクリプトに関する設定](#Rubyスクリプトに関する設定)
     - use_ruby
     - ruby_load_path
@@ -1331,6 +1332,8 @@ JSON 形式のジェネレーションファイルの書式は、配列の中に
         - background_color
         - vertical_scale
         - agent_size
+        - agent_size_2d
+        - agent_size_3d
         - zoom
         - show_links_at_actual_width
         - outline_color
@@ -1424,6 +1427,13 @@ JSON 形式のジェネレーションファイルの書式は、配列の中に
 
     設定値： true | false  
     デフォルト値： true
+
+- #### disable_no_hint_for_goal_log
+
+    ワーニングメッセージ [No hint for goal] の出力を抑制する。
+
+    設定値： true | false  
+    デフォルト値： false
 
 ### Rubyスクリプトに関する設定
 
@@ -1699,11 +1709,25 @@ JSON 形式のジェネレーションファイルの書式は、配列の中に
 
     - #### agent_size
 
-        エージェントの表示サイズ(直径)  
-        2D シミュレーション画面： ドット単位  
+        シミュレーション画面上のエージェントサイズ(共通)  
+        2D シミュレーション画面： ピクセル単位  
         3D シミュレーション画面： m 単位
 
-        設定値： 0.1～9.9  
+        設定値： 0.1～30.0  
+        デフォルト値： 1.0
+
+    - #### agent_size_2d
+
+        2D シミュレーション画面上のエージェントサイズ
+
+        設定値： 0.1～30.0 (ピクセル単位)  
+        デフォルト値： 1.0
+
+    - #### agent_size_3d
+
+        3D シミュレーション画面上のエージェントサイズ
+
+        設定値： 0.1～30.0 (m 単位)  
         デフォルト値： 1.0
 
     - #### zoom
