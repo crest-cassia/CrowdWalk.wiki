@@ -18,10 +18,10 @@ Node appearance ファイルを使ってノードの表示スタイルを変更�
     - キーワードが "文字列" の場合にはタグに "文字列" が含まれていれば該当します。(部分一致)
     - キーワードが "/正規表現/" の場合にはタグがその正規表現とマッチすれば該当します。
     - キーワードが "*" の場合にはタグなしを含むすべてに該当します。
-- 2D_View には 2D シミュレーションビューアで使用するノードの形状を設定します。
+- 2D_View には 2D シミュレーションビューアで使用するノードの表示スタイルを設定します。
     - className にはクラス名を設定します。
     - parameters には初期設定用のパラメータを設定します。
-- 3D_View には 3D シミュレーションビューアで使用するノードの形状を設定します。
+- 3D_View には 3D シミュレーションビューアで使用するノードの表示スタイルを設定します。
     - className にはクラス名を設定します。
     - parameters には初期設定用のパラメータを設定します。
 - className に不適切な値を設定すると "Node appearance file error: invalid className" や "java.lang.ClassCastException" が発生して CrowdWalk がエラー終了します。
@@ -29,7 +29,7 @@ Node appearance ファイルを使ってノードの表示スタイルを変更�
 
 ### className と parameters の一覧
 
-|項目|className|ノード形状|parameters|値|
+||className|表示内容|parameters|値|
 |---|---|---|---|---|
 |2D_View|FixedScaleImageNode2D|固定スケールで画像を原寸表示する<br />(透過GIF/PNG対応)|fileName|画像ファイル名<br />(プロパティファイルのディレクトリからの相対パス)|
 ||FixedScaleRoundNode2D|固定スケールで丸を表示する|diameter|直径(pixel)|
