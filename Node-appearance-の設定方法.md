@@ -95,9 +95,10 @@ Node appearance ファイルを使ってノードの表示スタイルを変更�
             }
         },
         "3D_View" : {
-            "className" : "SquareNode2D",
+            "className" : "SquareNode3D",
             "parameters" : {
                 "sideLength" : 1.5,
+                "height" : 0.1,
                 "color" : "BLUE",
                 "transparency" : 0.0
             }
