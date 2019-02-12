@@ -50,11 +50,11 @@ Node appearance ファイルを使ってノードの表示スタイルを変更�
 ||||height|マップ上の画像の高さ(m)|
 ||InvisibleNode3D|何も表示しない|||
 ||RoundNode3D|丸を表示する|diameter|直径(m)|
-||||height|高さ(m)|
+||||height|厚さ(m)|
 ||||color|色名|
 ||||transparency|透明度(0.0～1.0)<br />※1.0 で完全に透明|
 ||SquareNode3D|正方形を表示する|sideLength|辺の長さ(m)|
-||||height|高さ(m)|
+||||height|厚さ(m)|
 ||||color|色名|
 ||||transparency|透明度(0.0～1.0)<br />※1.0 で完全に透明|
 
