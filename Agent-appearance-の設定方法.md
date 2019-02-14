@@ -43,6 +43,17 @@ agent_appearance_file 項目に Agent appearance ファイルのパスを指定�
 |3D_View|SphereAgent|球体エージェント|SpeedModel|
 ||CubeAgent|立方体エージェント|SpeedModel|
 ||PlaneTriangleAgent|進行方向を向いて進む平面三角形のエージェント|SpeedModel|
+||TriangleMeshAgent|ユーザー定義のポリゴンエージェント|SpeedModel|
+
+#### TriangleMeshAgent のパラメータ
+
+| 名前 | 値 | 内容 |
+|---|---|---|
+| points        | 実数配列 | 頂点座標(x, y, z)配列を一次元にフラット化したもの。<br />距離 1.0 がエージェントの直径に相当する |
+| faces         | 整数配列 | faces(points のインデックス値) |
+| rotationAngle | -180.0～180.0 | ポリゴンに加える基本回転の角度 |
+| rotationAxis  | "X" / "Y" / "Z" | ポリゴンに加える基本回転の回転軸 |
+| drawMode      | "FILL" / "LINE" | 描画モード(塗り潰しまたはワイヤフレーム)<br />デフォルトは "FILL" |
 
 #### Agent appearance ファイルの記述例
 ~~~
@@ -123,6 +134,50 @@ agent_appearance_file 項目に Agent appearance ファイルのパスを指定�
 #### 3D シミュレーションビューアのスクリーンショット
 ![capture000002](https://user-images.githubusercontent.com/6541505/30415706-3b9c79c2-9964-11e7-816f-b49eb3c51f20.png)
 
+### TriangleMeshAgent の定義サンプル(四角錐エージェント)
+
+#### Agent appearance ファイル
+~~~
+[
+    {
+        "tag" : "*",
+        "model" : {
+            "className" : "SpeedModel"
+        },
+        "2D_View" : {
+            "className" : "TriangleAgent"
+        },
+        "3D_View" : {
+            "className" : "TriangleMeshAgent",
+            "parameters" : {
+                "description" : "横向きの四角錐",
+                "points" : [
+                    0.0, 0.0, 0.0,
+                    0.0, 1.0, -0.5,
+                    -0.5, 1.0, 0.0,
+                    0.5, 1.0, 0.0,
+                    0.0, 1.0, 0.5
+                ],
+                "faces" : [
+                    0, 0,   2, 0,   1, 0,
+                    0, 0,   1, 0,   3, 0,
+                    0, 0,   3, 0,   4, 0,
+                    0, 0,   4, 0,   2, 0,
+                    4, 0,   1, 0,   2, 0,
+                    4, 0,   3, 0,   1, 0
+                ],
+                "rotationAngle" : 90.0,
+                "rotationAxis" : "Z"
+            }
+        }
+    }
+]
+~~~
+
+#### 3D シミュレーションビューアのスクリーンショット(新国立劇場の避難シミュレーション)
+
+![capture000239](https://user-images.githubusercontent.com/6541505/52774660-130c5300-3081-11e9-8b20-100d8fd887d6.png)
+
 ## 標準形式の設定ファイル
 
 標準形式で表示するための設定ファイルが "CrowdWalk/crowdwalk/src/main/resources/agent_appearance.json" です。  
@@ -184,6 +239,7 @@ model クラスは CrowdWalk/crowdwalk/src/main/java/nodagumi/ananPJ/Gui/AgentAp
     "TriangleAgent" : "nodagumi.ananPJ.Gui.AgentAppearance.view2d.TriangleAgent",
     "SphereAgent" : "nodagumi.ananPJ.Gui.AgentAppearance.view3d.SphereAgent",
     "CubeAgent" : "nodagumi.ananPJ.Gui.AgentAppearance.view3d.CubeAgent",
-    "PlaneTriangleAgent" : "nodagumi.ananPJ.Gui.AgentAppearance.view3d.PlaneTriangleAgent"
+    "PlaneTriangleAgent" : "nodagumi.ananPJ.Gui.AgentAppearance.view3d.PlaneTriangleAgent",
+    "TriangleMeshAgent" : "nodagumi.ananPJ.Gui.AgentAppearance.view3d.TriangleMeshAgent"
 }
 ~~~
