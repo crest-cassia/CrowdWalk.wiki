@@ -43,7 +43,7 @@ agent_appearance_file 項目に Agent appearance ファイルのパスを指定�
 |3D_View|SphereAgent|球体エージェント|SpeedModel|
 ||CubeAgent|立方体エージェント|SpeedModel|
 ||PlaneTriangleAgent|進行方向を向いて進む平面三角形のエージェント|SpeedModel|
-||TriangleMeshAgent|ユーザー定義のポリゴンエージェント<br />(TriangleMeshについては[[ポリゴンデータの作り方]]参照)|SpeedModel|
+||TriangleMeshAgent|ユーザー定義のポリゴンエージェント<br />(TriangleMesh(三角形メッシュ)については[[ポリゴンデータの作り方]]参照)|SpeedModel|
 
 #### TriangleMeshAgent のパラメータ
 
