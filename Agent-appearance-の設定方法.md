@@ -43,13 +43,13 @@ agent_appearance_file 項目に Agent appearance ファイルのパスを指定�
 |3D_View|SphereAgent|球体エージェント|SpeedModel|
 ||CubeAgent|立方体エージェント|SpeedModel|
 ||PlaneTriangleAgent|進行方向を向いて進む平面三角形のエージェント|SpeedModel|
-||TriangleMeshAgent|ユーザー定義のポリゴンエージェント|SpeedModel|
+||TriangleMeshAgent|ユーザー定義のポリゴンエージェント<br />(TriangleMeshについては[[ポリゴンデータの作り方]]参照)|SpeedModel|
 
 #### TriangleMeshAgent のパラメータ
 
 | 名前 | 値 | 内容 |
 |---|---|---|
-| points        | 実数配列 | 頂点座標(x, y, z)配列を一次元にフラット化したもの。<br />距離 1.0 がエージェントの直径に相当する |
+| points        | 実数配列 | 頂点座標(x, y, z)配列を一次元配列にフラット化したもの。<br />距離 1.0 がエージェントの直径に相当する |
 | faces         | 整数配列 | faces(points のインデックス値) |
 | rotationAngle | -180.0～180.0 | ポリゴンに加える基本回転の角度 |
 | rotationAxis  | "X" / "Y" / "Z" | ポリゴンに加える基本回転の回転軸 |
