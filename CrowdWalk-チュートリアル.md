@@ -1435,6 +1435,14 @@ JSON 形式のジェネレーションファイルの書式は、配列の中に
     設定値： true | false  
     デフォルト値： false
 
+- #### legacy
+
+    legacy モードで実行する。
+    GUI シミュレータで "POLYGON", "OCEAN", "STRUCTURE" タグが従来通りポリゴン(と色付け)の識別子として扱われる。
+
+    設定値： true | false  
+    デフォルト値： false
+
 ### Rubyスクリプトに関する設定
 
 - #### use_ruby
