@@ -1292,6 +1292,7 @@ JSON 形式のジェネレーションファイルの書式は、配列の中に
     - mental_map_rules
     - use_relative_path_from_prop
     - disable_no_hint_for_goal_log
+    - legacy
 - [Rubyスクリプトに関する設定](#Rubyスクリプトに関する設定)
     - use_ruby
     - ruby_load_path
@@ -1437,7 +1438,7 @@ JSON 形式のジェネレーションファイルの書式は、配列の中に
 
 - #### legacy
 
-    legacy モードで実行する。
+    legacy モードで実行する。  
     GUI シミュレータで "POLYGON", "OCEAN", "STRUCTURE" タグが従来通りポリゴン(と色付け)の識別子として扱われる。
 
     設定値： true | false  
