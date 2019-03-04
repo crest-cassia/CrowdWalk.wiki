@@ -553,7 +553,7 @@ Edit Node モードでは Shift キーを押しながらノード上でマウス
 
 マウスを右クリックして Recalclate link length を選択してください。Recalclate link length ダイアログが表示されます。
 
-![editor20](https://user-images.githubusercontent.com/6541505/43254157-b70956b2-9101-11e8-94fe-3c226578a14b.png)
+![recalc_link_length](https://user-images.githubusercontent.com/6541505/53712306-a5866200-3e89-11e9-999a-0dfdfd8ec012.png)
 
 そのまま OK をクリックしてください。これですべてのリンク長が再計算されて更新されました。
 
@@ -574,7 +574,7 @@ Ctrl キーを押しながら Room 1, Room 2,  Room 3 のリンクをマウス�
 
 リンク設定ダイアログが表示されたら width フィールドに 6.0 をセットして右側の Set ボタンをクリックしてください。
 
-![editor24](https://user-images.githubusercontent.com/6541505/43373498-f0420678-93e4-11e8-94d5-0692496410e2.png)
+![set_link_attr1](https://user-images.githubusercontent.com/6541505/53712400-0b72e980-3e8a-11e9-8c1c-289faf647792.png)
 
 これで3つのリンクの幅が 6m に設定されました。
 
@@ -588,7 +588,7 @@ Ctrl キーを押しながら Room 1, Room 2,  Room 3 のリンクをマウス�
 Room 1 のリンク上でマウスを右クリックして Set link attributes を選択します。
 リンク設定ダイアログが表示されたら Add tag フィールドに "ROOM1" と入力して Add ボタンをクリックしてください。  
 
-![editor25](https://user-images.githubusercontent.com/6541505/43254270-fe4a0ec2-9101-11e8-85bf-6f87816057e4.png)
+![set_link_attr2](https://user-images.githubusercontent.com/6541505/53712440-31988980-3e8a-11e9-851d-c57fd0c86f66.png)
 
 タグが付加されたためマウスカーソルをリンクに重ねると ROOM1 と表示される様になります。
 
