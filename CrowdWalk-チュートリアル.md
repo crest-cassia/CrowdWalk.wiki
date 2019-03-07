@@ -174,7 +174,6 @@ git clone https://github.com/crest-cassia/CrowdWalk.git
 Crowdwalk/
     crowdwalk/
     floodtocrowdwalk/
-    GisToCrowdwalk/
     img2movie/
 ~~~
 - crowdwalk  
@@ -182,10 +181,10 @@ Crowdwalk 本体及びサンプルデータがあるディレクトリ。
 通常はここをカレントディレクトリにして作業をおこないます。
 - floodtocrowdwalk  
 浸水データを元に、マップファイルに Area タグを埋め込むツール。
-- GisToCrowdwalk  
-シェープファイル形式の地図データを CrowdWalk のマップファイルに変換するツール。
 - img2movie  
 FFmpeg を利用してスクリーンショット画像を動画に変換するツール。
+
+※ GisToCrowdwalk は廃止されました。シェープファイルをマップファイルに変換するには、マップエディタの Edit / Read shapefile を使います。
 
 ## ビルド
 
