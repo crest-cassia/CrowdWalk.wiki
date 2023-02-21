@@ -230,7 +230,7 @@ git pull
 
 ビルドコマンドを実行して再ビルドします。
 ~~~
-gradle
+./gradlew
 ~~~
 
 <br />
