@@ -133,8 +133,6 @@ export JAVA_OPTS='-Dgroovy.source.encoding=UTF-8 -Dfile.encoding=UTF-8'
     - CrowdWalk のソースコードのコンパイル及び実行をおこないます。
     - JDK 8 以上が必要です。ただし機能を CUI モードのシミュレータに限定するならば JDK 1.6 以上であれば動作します。
     - Windows PC 環境ならば Oracle 版の JDK 8 を特に推奨します(2020年12月まで無償アップデートが継続されます)。Oracle 版の JDK 11 以降は有償となります。
-- Gradle
-    - CrowdWalk のソースコードをビルドします。
 - Ruby
     - 特別なツールを実行する際に必要となります。通常の使用では不要です。
 - テキストエディタ
@@ -197,7 +195,7 @@ cd ~/CrowdWalk/crowdwalk
 
 ビルドコマンドを実行します。
 ~~~
-gradle
+./gradlew
 ~~~
 初回実行時は大量のライブラリがダウンロードされるため、しばらく時間が掛かります。  
 問題なく終了したら BUILD SUCCESSFUL と表示されます。
