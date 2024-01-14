@@ -132,9 +132,12 @@ export JAVA_OPTS='-Dgroovy.source.encoding=UTF-8 -Dfile.encoding=UTF-8'
 - JDK(Java Development Kit)
     - CrowdWalk のソースコードのコンパイル及び実行をおこないます。
     - JDK 8 以上が必要です。ただし機能を CUI モードのシミュレータに限定するならば JDK 1.6 以上であれば動作します。
-    - Windows PC 環境ならば Oracle 版の JDK 8 を特に推奨します(2020年12月まで無償アップデートが継続されます)。Oracle 版の JDK 11 以降は有償となります。
+    - 動作確認済み
+        - Linux: OpenJDK 19
+        - Windows: Oracle JDK 17
+        - macOS: Liberica JDK 17 x86 (M1の場合もx86エミュレーションを使用)
 - Ruby
-    - 特別なツールを実行する際に必要となります。通常の使用では不要です。
+    - 特別なツールを実行する際に使うことがあります。通常の使用ではCrowdWalkのRubyスクリプト機能を使う場合も不要です。
 - テキストエディタ
     - 各種設定ファイルの編集をおこないます。
 
